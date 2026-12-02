@@ -23,7 +23,7 @@ trait ZReferenceValidator {
 }
 
 class StrictZReferenceValidator extends ZReferenceValidator {
-  private val zRefRegex: Regex = "^[zZ][0-9]{4}$".r
+  private val zRefRegex: Regex = "^[zZ]([0-9]{4}|[0-9]{6})$".r
 
   override def isValid(ref: String): Boolean =
     Option(ref).exists(zRefRegex.pattern.matcher(_).matches())

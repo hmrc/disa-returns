@@ -28,7 +28,7 @@ import java.time.{Instant, LocalDate}
 
 class TestOnlySubmissionOverridesConnectorISpec extends BaseIntegrationSpec {
 
-  private val endpoint = s"/disa-returns-submission/test-only/overrides/$validZReference"
+  private val endpoint  = s"/disa-returns-submission/test-only/overrides/$validZReference"
   private val connector = app.injector.instanceOf[TestOnlySubmissionOverridesConnector]
 
   "TestOnlySubmissionOverridesConnector.get" should {

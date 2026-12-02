@@ -25,8 +25,8 @@ import uk.gov.hmrc.disareturns.utils.WiremockHelper._
 
 class NPSConnectorISpec extends BaseIntegrationSpec {
 
-  private val taxYear             = "2026-27"
-  private val month               = Month.JAN
+  private val taxYear = "2026-27"
+  private val month   = Month.JAN
   private val connector: NPSConnector = app.injector.instanceOf[NPSConnector]
 
   "NPSConnector.retrieveReconciliationReport" should {
