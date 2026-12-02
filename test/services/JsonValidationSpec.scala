@@ -154,6 +154,26 @@ class JsonValidationSpec extends AnyWordSpec with Matchers {
       val json = JsString("12.34")
       JsonValidation.twoDecimalNum.reads(json).isError shouldBe true
     }
+
+    "return JsSuccess for the maximum amount" in {
+      val json = JsNumber(BigDecimal("99999999999999.98"))
+      JsonValidation.twoDecimalNum.reads(json) shouldBe JsSuccess(BigDecimal("99999999999999.98"))
+    }
+
+    "return JsError for an amount above the maximum" in {
+      val json = JsNumber(BigDecimal("99999999999999.99"))
+      JsonValidation.twoDecimalNum.reads(json).isError shouldBe true
+    }
+
+    "return JsSuccess for the minimum amount" in {
+      val json = JsNumber(BigDecimal("-99999999999999.98"))
+      JsonValidation.twoDecimalNum.reads(json) shouldBe JsSuccess(BigDecimal("-99999999999999.98"))
+    }
+
+    "return JsError for an amount below the minimum" in {
+      val json = JsNumber(BigDecimal("-99999999999999.99"))
+      JsonValidation.twoDecimalNum.reads(json).isError shouldBe true
+    }
   }
 
   "JsonValidation.twoDecimalNumNonNegative" should {
@@ -182,6 +202,21 @@ class JsonValidationSpec extends AnyWordSpec with Matchers {
       val json = JsString("notANumber")
       JsonValidation.twoDecimalNumNonNegative.reads(json).isError shouldBe true
     }
+
+    "return JsSuccess for zero" in {
+      val json = JsNumber(BigDecimal("0.00"))
+      JsonValidation.twoDecimalNumNonNegative.reads(json) shouldBe JsSuccess(BigDecimal("0.00"))
+    }
+
+    "return JsSuccess for the maximum amount" in {
+      val json = JsNumber(BigDecimal("99999999999999.98"))
+      JsonValidation.twoDecimalNumNonNegative.reads(json) shouldBe JsSuccess(BigDecimal("99999999999999.98"))
+    }
+
+    "return JsError for an amount above the maximum" in {
+      val json = JsNumber(BigDecimal("99999999999999.99"))
+      JsonValidation.twoDecimalNumNonNegative.reads(json).isError shouldBe true
+    }
   }
 
   "JsonValidation.stringPattern" should {
@@ -204,6 +239,106 @@ class JsonValidationSpec extends AnyWordSpec with Matchers {
       val reader = JsonValidation.stringPattern(regex, "INVALID_CODE")
       val result = reader.reads(JsNumber(123))
       result.isError shouldBe true
+    }
+  }
+
+  "JsonValidation.forenameReads" should {
+
+    "return JsSuccess for a single character name" in {
+      JsonValidation.forenameReads.reads(JsString("J")) shouldBe JsSuccess("J")
+    }
+
+    "return JsSuccess for a name of 99 characters" in {
+      val name = "a" * 99
+      JsonValidation.forenameReads.reads(JsString(name)) shouldBe JsSuccess(name)
+    }
+
+    "return JsSuccess for a name containing a hyphen" in {
+      JsonValidation.forenameReads.reads(JsString("Jean-Pierre")) shouldBe JsSuccess("Jean-Pierre")
+    }
+
+    "return JsSuccess for a name containing a space" in {
+      JsonValidation.forenameReads.reads(JsString("Peter James")) shouldBe JsSuccess("Peter James")
+    }
+
+    "return JsSuccess for a name containing an apostrophe" in {
+      JsonValidation.forenameReads.reads(JsString("O'Neil")) shouldBe JsSuccess("O'Neil")
+    }
+
+    "return JsError for an empty name" in {
+      JsonValidation.forenameReads.reads(JsString("")).isError shouldBe true
+    }
+
+    "return JsError for a name containing only spaces" in {
+      JsonValidation.forenameReads.reads(JsString("   ")).isError shouldBe true
+    }
+
+    "return JsError for a name longer than 99 characters" in {
+      JsonValidation.forenameReads.reads(JsString("a" * 100)).isError shouldBe true
+    }
+
+    "return JsError for a name containing a digit" in {
+      JsonValidation.forenameReads.reads(JsString("Jean2")).isError shouldBe true
+    }
+
+    "return JsError for a name containing an accented character" in {
+      JsonValidation.forenameReads.reads(JsString("Zoë")).isError shouldBe true
+    }
+
+    "return JsError for a name containing an underscore" in {
+      JsonValidation.forenameReads.reads(JsString("Jean_Pierre")).isError shouldBe true
+    }
+
+    "return JsError when value is not a JsString" in {
+      JsonValidation.forenameReads.reads(JsNumber(123)).isError shouldBe true
+    }
+  }
+
+  "JsonValidation.surnameReads" should {
+
+    "return JsSuccess for a two character name" in {
+      JsonValidation.surnameReads.reads(JsString("Li")) shouldBe JsSuccess("Li")
+    }
+
+    "return JsSuccess for a name of 99 characters" in {
+      val name = "a" * 99
+      JsonValidation.surnameReads.reads(JsString(name)) shouldBe JsSuccess(name)
+    }
+
+    "return JsSuccess for a name containing spaces and a hyphen" in {
+      JsonValidation.surnameReads.reads(JsString("van Cholmondley-warner")) shouldBe JsSuccess("van Cholmondley-warner")
+    }
+
+    "return JsSuccess for a name containing an apostrophe" in {
+      JsonValidation.surnameReads.reads(JsString("O'Brien")) shouldBe JsSuccess("O'Brien")
+    }
+
+    "return JsError for a single character name" in {
+      JsonValidation.surnameReads.reads(JsString("S")).isError shouldBe true
+    }
+
+    "return JsError for an empty name" in {
+      JsonValidation.surnameReads.reads(JsString("")).isError shouldBe true
+    }
+
+    "return JsError for a name containing only spaces" in {
+      JsonValidation.surnameReads.reads(JsString("  ")).isError shouldBe true
+    }
+
+    "return JsError for a name longer than 99 characters" in {
+      JsonValidation.surnameReads.reads(JsString("a" * 100)).isError shouldBe true
+    }
+
+    "return JsError for a name containing a digit" in {
+      JsonValidation.surnameReads.reads(JsString("Smith2")).isError shouldBe true
+    }
+
+    "return JsError for a name containing a full stop" in {
+      JsonValidation.surnameReads.reads(JsString("Smith.")).isError shouldBe true
+    }
+
+    "return JsError when value is not a JsString" in {
+      JsonValidation.surnameReads.reads(JsNumber(123)).isError shouldBe true
     }
   }
 
@@ -250,10 +385,58 @@ class JsonValidationSpec extends AnyWordSpec with Matchers {
       JsonValidation.ninoReads.reads(JsString("AB123456C")) shouldBe JsSuccess("AB123456C")
     }
 
+    "return JsSuccess for a valid NINO without a suffix" in {
+      JsonValidation.ninoReads.reads(JsString("AB123456")) shouldBe JsSuccess("AB123456")
+    }
+
     "return JsError for an invalid NINO" in {
       val result = JsonValidation.ninoReads.reads(JsString("123456"))
       result.isError                                           shouldBe true
       result.asInstanceOf[JsError].errors.head._2.head.message shouldBe "error.expected"
+    }
+
+    "return JsError for a NINO with a suffix outside A to D" in {
+      JsonValidation.ninoReads.reads(JsString("AB123456E")).isError shouldBe true
+    }
+
+    "return JsError for a NINO with fewer than six digits" in {
+      JsonValidation.ninoReads.reads(JsString("AB12345C")).isError shouldBe true
+    }
+
+    "return JsError for a lowercase NINO" in {
+      JsonValidation.ninoReads.reads(JsString("ab123456c")).isError shouldBe true
+    }
+
+    "return JsError for a NINO with O as the second letter" in {
+      JsonValidation.ninoReads.reads(JsString("AO123456C")).isError shouldBe true
+    }
+
+    "return JsError for a NINO with the BG prefix" in {
+      JsonValidation.ninoReads.reads(JsString("BG123456C")).isError shouldBe true
+    }
+
+    "return JsError for a NINO with the GB prefix" in {
+      JsonValidation.ninoReads.reads(JsString("GB123456C")).isError shouldBe true
+    }
+
+    "return JsError for a NINO with the NK prefix" in {
+      JsonValidation.ninoReads.reads(JsString("NK123456C")).isError shouldBe true
+    }
+
+    "return JsError for a NINO with the KN prefix" in {
+      JsonValidation.ninoReads.reads(JsString("KN123456C")).isError shouldBe true
+    }
+
+    "return JsError for a NINO with the NT prefix" in {
+      JsonValidation.ninoReads.reads(JsString("NT123456C")).isError shouldBe true
+    }
+
+    "return JsError for a NINO with the TN prefix" in {
+      JsonValidation.ninoReads.reads(JsString("TN123456C")).isError shouldBe true
+    }
+
+    "return JsError for a NINO with the ZZ prefix" in {
+      JsonValidation.ninoReads.reads(JsString("ZZ123456C")).isError shouldBe true
     }
   }
 

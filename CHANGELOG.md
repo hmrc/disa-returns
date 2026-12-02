@@ -2,6 +2,24 @@
 
 All notable changes to this API will be documented in this file. Learn about API features, fixes, deprecations and documentation changes.
 
+## <release date>
+
+### Updates
+
+- Z-references can now be the letter Z followed by either 4 or 6 digits, for example `Z1234` or `Z123456`.
+- National Insurance numbers are now validated against the full NINO prefix rules.
+- `firstName` and `middleName` must be 1 to 99 characters and can only contain letters, spaces, apostrophes and hyphens.
+- `lastName` must be 2 to 99 characters and can only contain letters, spaces, apostrophes and hyphens.
+- All monetary amounts now have a maximum value of 99999999999999.98. `lisaQualifyingAddition` and `lisaBonusClaim` have a minimum value of -99999999999999.98.
+- Documented the existing `accountNumber` format: 1 to 20 characters, using letters, numbers, spaces, forward slashes, colons and hyphens.
+
+### What impact does this have?
+
+- ISA managers with a 6-digit Z-reference can now use the API.
+- Records with names containing numbers or other special characters, names over 99 characters, or a last name of a single character will now be rejected with `INVALID_FIRST_NAME`, `INVALID_MIDDLE_NAME` or `INVALID_LAST_NAME`.
+- Records with a National Insurance number using a prefix that is not issued, for example `BG`, `GB`, `NK`, `KN`, `NT`, `TN`, `ZZ`, or `O` as the second letter, will now be rejected with `INVALID_NINO`.
+- Records with amounts outside the allowed range will now be rejected with the relevant `INVALID_<FIELD>` error code.
+
 ## 19 November 2026
 
 ### Updates

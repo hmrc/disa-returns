@@ -32,7 +32,6 @@ class DeclarationControllerISpec extends BaseIntegrationSpec {
   private val month   = 9
   private val boxId   = "boxId1"
 
-
   val boxResponseJson: String =
     s"""
        |{
@@ -53,7 +52,7 @@ class DeclarationControllerISpec extends BaseIntegrationSpec {
 
       val result = declarationRequest()
 
-      result.status shouldBe OK
+      result.status                      shouldBe OK
       (result.json \ "boxId").as[String] shouldBe boxId
     }
 
@@ -65,10 +64,10 @@ class DeclarationControllerISpec extends BaseIntegrationSpec {
     }
 
     "retain Z-reference, header and body validation" in {
-      declarationRequest(zReference = "invalid").status shouldBe BAD_REQUEST
+      declarationRequest(zReference = "invalid").status                              shouldBe BAD_REQUEST
       declarationRequest(headers = Seq(AUTHORIZATION -> "mock-bearer-token")).status shouldBe BAD_REQUEST
-      declarationRequest(body = """{"nilReturn":123}""").status shouldBe BAD_REQUEST
-      declarationRequest(body = """{"nilReturn":true,"nilReturn":true}""").status shouldBe BAD_REQUEST
+      declarationRequest(body = """{"nilReturn":123}""").status                      shouldBe BAD_REQUEST
+      declarationRequest(body = """{"nilReturn":true,"nilReturn":true}""").status    shouldBe BAD_REQUEST
     }
 
     "map eligibility and submission failures" in {
@@ -132,7 +131,9 @@ class DeclarationControllerISpec extends BaseIntegrationSpec {
         aResponse()
           .withStatus(UNPROCESSABLE_ENTITY)
           .withHeader(CONTENT_TYPE, JSON)
-          .withBody("""{"code":"NO_SUBMISSION_DATA","error":"Cannot declare with nilReturn as false when no monthly return data has been submitted"}"""),
+          .withBody(
+            """{"code":"NO_SUBMISSION_DATA","error":"Cannot declare with nilReturn as false when no monthly return data has been submitted"}"""
+          ),
         validZReference,
         taxYear,
         month
@@ -146,8 +147,8 @@ class DeclarationControllerISpec extends BaseIntegrationSpec {
 
   private def declarationRequest(
     zReference: String = validZReference,
-    headers: Seq[(String, String)] = testHeaders,
-    body: String = """{"nilReturn":false}"""
+    headers:    Seq[(String, String)] = testHeaders,
+    body:       String = """{"nilReturn":false}"""
   ): WSResponse = {
     stubAuth()
     await(ws.url(s"http://localhost:$port/monthly/$zReference/declaration").withHttpHeaders(headers: _*).post(body))

@@ -31,7 +31,7 @@ trait AgentAuthorisationBehaviours { self: BaseIntegrationSpec =>
   private val month   = 9
 
   private val standardIsaSubscription =
-    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First3","middleName":"Middle3","lastName":"Last3","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstC","middleName":"MiddleC","lastName":"LastC","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
 
   private val boxResponseJson =
     s"""{"boxId":"boxId1","boxName":"Test_Box","boxCreator":{"clientId":"$testClientId"},"applicationId":"applicationId"}"""

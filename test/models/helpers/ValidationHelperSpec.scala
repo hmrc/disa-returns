@@ -35,11 +35,24 @@ class ValidationHelperSpec extends BaseUnitSpec {
       }
     }
 
-    "accept exactly four digits with strict validation" in {
+    "accept Z followed by four digits with strict validation" in {
       strictValidationHelper.validateZReference("Z1234") shouldBe Right("Z1234")
-      Seq("Z123", "Z12345").foreach { zReference =>
-        strictValidationHelper.validateZReference(zReference) shouldBe Left(InvalidZReference)
-      }
+    }
+
+    "accept Z followed by six digits with strict validation" in {
+      strictValidationHelper.validateZReference("Z123456") shouldBe Right("Z123456")
+    }
+
+    "reject Z followed by three digits with strict validation" in {
+      strictValidationHelper.validateZReference("Z123") shouldBe Left(InvalidZReference)
+    }
+
+    "reject Z followed by five digits with strict validation" in {
+      strictValidationHelper.validateZReference("Z12345") shouldBe Left(InvalidZReference)
+    }
+
+    "reject Z followed by seven digits with strict validation" in {
+      strictValidationHelper.validateZReference("Z1234567") shouldBe Left(InvalidZReference)
     }
 
     "accept between four and eight digits with loose validation" in {

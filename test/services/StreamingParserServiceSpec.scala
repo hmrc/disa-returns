@@ -66,10 +66,10 @@ class StreamingParserServiceSpec extends BaseUnitSpec {
   }
 
   val validIsaAccountJson: String =
-    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn":250.00,"amountTransferredOut":2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}""".stripMargin
+    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn":250.00,"amountTransferredOut":2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}""".stripMargin
 
   val validIsaAccountJson2: String =
-    """{"accountNumber":"STD000002","nino":"AB000002C","firstName":"First2","middleName":null,"lastName":"Last2","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn":850.00,"amountTransferredOut":500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}""".stripMargin
+    """{"accountNumber":"STD000002","nino":"AB000002C","firstName":"FirstB","middleName":null,"lastName":"LastB","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn":850.00,"amountTransferredOut":500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}""".stripMargin
 
   private def readLines(path: Path): Seq[String] =
     new String(Files.readAllBytes(path), StandardCharsets.UTF_8).linesIterator.toSeq.filter(_.nonEmpty)
@@ -118,7 +118,7 @@ class StreamingParserServiceSpec extends BaseUnitSpec {
 
     "return a Left and delete the temp file when IsaAccount fails domain validation" in new Setup {
       val invalidIsaAccountJson1: String =
-        """{"accountNumber":"STD000001","nino":"AB000001C","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"accountNumberOfTransferringAccount":"OLD000001","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"accountNumberOfTransferringAccount":"OLD000001","flexibleIsa":false}"""
       val invalidIsaAccountJson2: String =
         """{"accountNumber":"STD000002","nino":"AB000001C","firstName":"Jeff","middleName":null,"dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"accountNumberOfTransferringAccount":"OLD000001","flexibleIsa":false}"""
 
@@ -178,7 +178,7 @@ class StreamingParserServiceSpec extends BaseUnitSpec {
   "processToTempFile metrics" should {
 
     val missingThreeFieldsJson =
-      """{"accountNumber":"STD000003","nino":"AB000003C","middleName":null,"lastName":"Last3","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+      """{"accountNumber":"STD000003","nino":"AB000003C","middleName":null,"lastName":"LastC","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
     val missingNinoJson = """{"accountNumber":"STD000004"}"""
     val missingFirstAndLastNameJson =
       """{"accountNumber":"STD000005","nino":"AB000005C","middleName":null,"dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn":250.00,"amountTransferredOut":2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""

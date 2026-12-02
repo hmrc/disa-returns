@@ -79,7 +79,7 @@ class SubmissionConnectorISpec extends BaseIntegrationSpec {
 
       val response = await(connector.ensureMonthlyReturnExists(validZReference, taxYear, month, nilReturn = false)).value
 
-      response.status                                shouldBe CREATED
+      response.status                             shouldBe CREATED
       (response.json \ "submissionId").as[String] shouldBe "abc-123"
     }
 

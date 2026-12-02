@@ -45,7 +45,7 @@ class SubmitReturnsControllerSpec extends BaseUnitSpec {
     InvalidSubmission(error, error.errors.groupBy(_.code).map { case (code, errs) => ErrorVolume(code, errs.size) }.toSeq, metrics)
 
   val ndJsonLine =
-    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
 
   def fakeRequestWithStream(ndJsonString: String = ndJsonLine): Request[Source[ByteString, _]] = FakeRequest()
     .withBody(Source.single(ByteString(ndJsonString + "\n")))
@@ -103,7 +103,7 @@ class SubmitReturnsControllerSpec extends BaseUnitSpec {
 
     "return 400 for FirstLevelValidationException - missing accountNumber" in {
       val ndJsonLineError =
-        """{"nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+        """{"nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
       authorizationForZRef()
       when(mockMonthlyReturnEligibilityService.validateSubmissionEligibility(any())(any(), any()))
         .thenReturn(Future.successful(Right(())))
@@ -141,7 +141,7 @@ class SubmitReturnsControllerSpec extends BaseUnitSpec {
 
     "return 400 for SecondLevelValidationException - invalid DOB" in {
       val ndJsonLine =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-0-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-0-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
 
       authorizationForZRef()
       when(mockMonthlyReturnEligibilityService.validateSubmissionEligibility(any())(any(), any()))
@@ -185,7 +185,7 @@ class SubmitReturnsControllerSpec extends BaseUnitSpec {
 
     "return 400 for SecondLevelValidationException - invalid DOB & firstName - should only return first failure for each model" in {
       val ndJsonLine =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"","middleName":null,"lastName":"Last1","dateOfBirth":"1980-0-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"","middleName":null,"lastName":"LastA","dateOfBirth":"1980-0-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
 
       authorizationForZRef()
       when(mockMonthlyReturnEligibilityService.validateSubmissionEligibility(any())(any(), any()))
@@ -229,8 +229,8 @@ class SubmitReturnsControllerSpec extends BaseUnitSpec {
 
     "return 400 for SecondLevelValidationException - invalid DOB & firstName in two different models - should report both errors" in {
       val ndJsonLine =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First","middleName":null,"lastName":"Last1","dateOfBirth":"1980-0-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}
-          |{"accountNumber":"STD000002","nino":"AB000002C","firstName":"","middleName":"Middle2","lastName":"Last2","dateOfBirth":"1980-01-03","isaType":"CASH","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"accountNumberOfTransferringAccount":"OLD000002","amountTransferred":5000.00,"flexibleIsa":true}
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First","middleName":null,"lastName":"LastA","dateOfBirth":"1980-0-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}
+          |{"accountNumber":"STD000002","nino":"AB000002C","firstName":"","middleName":"MiddleB","lastName":"LastB","dateOfBirth":"1980-01-03","isaType":"CASH","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"accountNumberOfTransferringAccount":"OLD000002","amountTransferred":5000.00,"flexibleIsa":true}
           |""".stripMargin
 
       authorizationForZRef()
