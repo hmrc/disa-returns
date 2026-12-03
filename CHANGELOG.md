@@ -17,7 +17,7 @@ All notable changes to this API will be documented in this file. Learn about API
 
 - ISA managers with a 6-digit Z-reference can now use the API.
 - Records with names containing numbers or other special characters, names over 99 characters, or a last name of a single character will now be rejected with `INVALID_FIRST_NAME`, `INVALID_MIDDLE_NAME` or `INVALID_LAST_NAME`.
-- Records with a National Insurance number using a prefix that is not issued, for example `BG`, `GB`, `NK`, `KN`, `NT`, `TN`, `ZZ`, or `O` as the second letter, will now be rejected with `INVALID_NINO`.
+- Records with a National Insurance number using a prefix HMRC does not issue (`BG`, `GB`, `NK`, `KN`, `NT`, `TN`, `ZZ`, or `O` as the second letter) will now be rejected with `INVALID_NINO`.
 - Records with amounts outside the allowed range will now be rejected with the relevant `INVALID_<FIELD>` error code.
 
 ## 19 November 2026
