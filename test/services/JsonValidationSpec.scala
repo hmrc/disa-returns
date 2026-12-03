@@ -242,55 +242,55 @@ class JsonValidationSpec extends AnyWordSpec with Matchers {
     }
   }
 
-  "JsonValidation.forenameReads" should {
+  "JsonValidation.nameReads" should {
 
     "return JsSuccess for a single character name" in {
-      JsonValidation.forenameReads.reads(JsString("J")) shouldBe JsSuccess("J")
+      JsonValidation.nameReads.reads(JsString("J")) shouldBe JsSuccess("J")
     }
 
     "return JsSuccess for a name of 99 characters" in {
       val name = "a" * 99
-      JsonValidation.forenameReads.reads(JsString(name)) shouldBe JsSuccess(name)
+      JsonValidation.nameReads.reads(JsString(name)) shouldBe JsSuccess(name)
     }
 
     "return JsSuccess for a name containing a hyphen" in {
-      JsonValidation.forenameReads.reads(JsString("Jean-Pierre")) shouldBe JsSuccess("Jean-Pierre")
+      JsonValidation.nameReads.reads(JsString("Jean-Pierre")) shouldBe JsSuccess("Jean-Pierre")
     }
 
     "return JsSuccess for a name containing a space" in {
-      JsonValidation.forenameReads.reads(JsString("Peter James")) shouldBe JsSuccess("Peter James")
+      JsonValidation.nameReads.reads(JsString("Peter James")) shouldBe JsSuccess("Peter James")
     }
 
     "return JsSuccess for a name containing an apostrophe" in {
-      JsonValidation.forenameReads.reads(JsString("O'Neil")) shouldBe JsSuccess("O'Neil")
+      JsonValidation.nameReads.reads(JsString("O'Neil")) shouldBe JsSuccess("O'Neil")
     }
 
     "return JsError for an empty name" in {
-      JsonValidation.forenameReads.reads(JsString("")).isError shouldBe true
+      JsonValidation.nameReads.reads(JsString("")).isError shouldBe true
     }
 
     "return JsError for a name containing only spaces" in {
-      JsonValidation.forenameReads.reads(JsString("   ")).isError shouldBe true
+      JsonValidation.nameReads.reads(JsString("   ")).isError shouldBe true
     }
 
     "return JsError for a name longer than 99 characters" in {
-      JsonValidation.forenameReads.reads(JsString("a" * 100)).isError shouldBe true
+      JsonValidation.nameReads.reads(JsString("a" * 100)).isError shouldBe true
     }
 
     "return JsError for a name containing a digit" in {
-      JsonValidation.forenameReads.reads(JsString("Jean2")).isError shouldBe true
+      JsonValidation.nameReads.reads(JsString("Jean2")).isError shouldBe true
     }
 
     "return JsError for a name containing an accented character" in {
-      JsonValidation.forenameReads.reads(JsString("Zoë")).isError shouldBe true
+      JsonValidation.nameReads.reads(JsString("Zoë")).isError shouldBe true
     }
 
     "return JsError for a name containing an underscore" in {
-      JsonValidation.forenameReads.reads(JsString("Jean_Pierre")).isError shouldBe true
+      JsonValidation.nameReads.reads(JsString("Jean_Pierre")).isError shouldBe true
     }
 
     "return JsError when value is not a JsString" in {
-      JsonValidation.forenameReads.reads(JsNumber(123)).isError shouldBe true
+      JsonValidation.nameReads.reads(JsNumber(123)).isError shouldBe true
     }
   }
 

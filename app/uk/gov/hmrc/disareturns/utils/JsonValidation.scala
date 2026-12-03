@@ -141,6 +141,6 @@ object JsonValidation extends Logging {
     }
   }
 
-  val forenameReads: Reads[String] = nameReads(minLength = 1)
-  val surnameReads:  Reads[String] = nameReads(minLength = 2)
+  val nameReads:    Reads[String] = nameReads(minLength = 1)
+  val surnameReads: Reads[String] = nameReads(minLength = 2)
 }
