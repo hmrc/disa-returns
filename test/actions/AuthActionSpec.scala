@@ -28,8 +28,8 @@ import uk.gov.hmrc.auth.core.authorise.Predicate
 import uk.gov.hmrc.auth.core.retrieve.Retrieval
 import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals._
 import uk.gov.hmrc.auth.core.retrieve.{AgentInformation, ~}
-import uk.gov.hmrc.auth.core.{AffinityGroup, BearerTokenExpired, Enrolment, UnsupportedAuthProvider}
-import uk.gov.hmrc.disareturns.config.Constants.{AgentEnrolmentKey, EnrolmentKey}
+import uk.gov.hmrc.auth.core.{AffinityGroup, BearerTokenExpired, Enrolment, Enrolments, UnsupportedAuthProvider}
+import uk.gov.hmrc.disareturns.config.Constants.{AgentEnrolmentKey, EnrolmentKey, IdentifierKey}
 import uk.gov.hmrc.disareturns.controllers.actionBuilders.{AuthenticatedAuthAction, EnrolmentVerificationAuthAction}
 import uk.gov.hmrc.disareturns.models.common.{IdentifierRequest, InternalServerErr, UnauthorisedErr, UserDetails}
 import utils.BaseUnitSpec
@@ -209,13 +209,21 @@ class AuthActionSpec extends BaseUnitSpec {
       }
     }
 
-    "return UNAUTHORISED for an individual user" in {
-      stubEnrolments(userDetails = isaManagerRetrievals(affinityGroup = AffinityGroup.Individual))
+    Seq(
+      "no enrolment"    -> Enrolments(Set.empty),
+      "agent enrolment" -> Enrolments(Set(Enrolment(AgentEnrolmentKey))),
+      "DISA enrolment"  -> Enrolments(Set(Enrolment(EnrolmentKey).withIdentifier(IdentifierKey, validZReference)))
+    ).foreach { case (description, enrolments) =>
+      s"return UNAUTHORISED for an Individual with $description" in {
+        stubEnrolments(
+          userDetails = isaManagerRetrievals(affinityGroup = AffinityGroup.Individual),
+          enrolments = Some(enrolments)
+        )
+        val result = enrolmentAuthAction(validZReference).invokeBlock(FakeRequest(), _ => fail("Protected block was invoked"))
 
-      val result = enrolmentAuthAction(validZReference).invokeBlock(FakeRequest(), testBlock)
-
-      status(result)        shouldBe UNAUTHORIZED
-      contentAsJson(result) shouldBe Json.toJson(UnauthorisedErr)
+        status(result)        shouldBe UNAUTHORIZED
+        contentAsJson(result) shouldBe Json.toJson(UnauthorisedErr)
+      }
     }
 
     "return UNAUTHORISED when zRef does not match that retrieved from enrolment" in {
