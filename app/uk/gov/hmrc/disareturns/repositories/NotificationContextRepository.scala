@@ -16,10 +16,13 @@
 
 package uk.gov.hmrc.disareturns.repositories
 
-import org.mongodb.scala.model._
+import org.mongodb.scala.bson.conversions.Bson
+import org.mongodb.scala.model.*
 import uk.gov.hmrc.disareturns.config.AppConfig
-import uk.gov.hmrc.disareturns.models.ppns.NotificationContext
+import uk.gov.hmrc.disareturns.models.ppns.{NotificationContext, NotificationType}
+import uk.gov.hmrc.disareturns.models.ppns.NotificationType.NotificationType
 import uk.gov.hmrc.mongo.MongoComponent
+import uk.gov.hmrc.mongo.MongoUtils.DuplicateKey
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
 
 import java.util.concurrent.TimeUnit
@@ -34,8 +37,8 @@ class NotificationContextRepository @Inject() (mc: MongoComponent, appConfig: Ap
       domainFormat = NotificationContext.mongoFormat,
       indexes = Seq(
         IndexModel(
-          keys = Indexes.ascending("zReference"),
-          indexOptions = IndexOptions().unique(true).name("notificationContextIdx")
+          keys = Indexes.ascending("zReference", "notificationType"),
+          indexOptions = IndexOptions().unique(true).name("notificationContextTypeIdx")
         ),
         IndexModel(
           keys = Indexes.ascending("updatedAt"),
@@ -44,19 +47,30 @@ class NotificationContextRepository @Inject() (mc: MongoComponent, appConfig: Ap
             .expireAfter(appConfig.timeToLive.toLong, TimeUnit.DAYS)
         )
       ),
-      replaceIndexes = true
+      // Keep the old Z-reference-only index while older instances can still write untyped contexts.
+      replaceIndexes = false
     ) {
 
-  def findNotificationContext(zReference: String): Future[Option[NotificationContext]] =
-    collection.find(Filters.eq("zReference", zReference)).headOption()
+  def findNotificationContext(zReference: String, notificationType: NotificationType): Future[Option[NotificationContext]] =
+    initialised.flatMap(_ => collection.find(contextFilter(zReference, notificationType)).headOption())
 
-  def insertNotificationContext(notificationContext: NotificationContext): Future[Unit] =
-    collection
-      .replaceOne(
-        filter = Filters.eq("zReference", notificationContext.zReference),
-        replacement = notificationContext,
-        options = ReplaceOptions().upsert(true)
-      )
-      .toFuture()
-      .map(_ => ())
+  def insertNotificationContext(context: NotificationContext): Future[Unit] = {
+    val filter = contextFilter(context.zReference, context.notificationType)
+
+    def upsert() = collection.replaceOne(filter, context, ReplaceOptions().upsert(true)).toFuture()
+
+    initialised.flatMap { _ =>
+      // A competing upsert can insert the same key first; the next attempt updates that row.
+      upsert().recoverWith { case DuplicateKey(_) => upsert() }.map(_ => ())
+    }
+  }
+
+  private def contextFilter(zReference: String, notificationType: NotificationType): Bson = {
+    val hasType = Filters.eq("notificationType", notificationType.toString)
+    val matchesType =
+      if (notificationType == NotificationType.MonthlyReturn) Filters.or(hasType, Filters.exists("notificationType", false))
+      else hasType
+
+    Filters.and(Filters.eq("zReference", zReference), matchesType)
+  }
 }

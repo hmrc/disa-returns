@@ -23,8 +23,8 @@ import play.api.http.MimeTypes.JSON
 import play.api.http.Status
 import play.api.http.Status.OK
 import play.api.libs.json.Json
-import uk.gov.hmrc.disareturns.config.Constants.{AgentEnrolmentKey, DelegatedAuthRule, EnrolmentKey, IdentifierKey}
-import uk.gov.hmrc.disareturns.models.declaration.ReportingNilReturn
+import uk.gov.hmrc.disareturns.utils.Constants.*
+import uk.gov.hmrc.disareturns.models.monthly.MonthlyReportingNilReturn
 
 trait CommonStubs { self: TestData =>
 
@@ -167,7 +167,7 @@ trait CommonStubs { self: TestData =>
   ): Unit =
     stubFor(
       post(urlEqualTo(s"/disa-returns-submission/monthly/$zReference/$taxYear/$monthInt/declarations"))
-        .withRequestBody(equalToJson(Json.toJson(ReportingNilReturn(nilReturn)).toString()))
+        .withRequestBody(equalToJson(Json.toJson(MonthlyReportingNilReturn(nilReturn)).toString()))
         .willReturn(status)
     )
 

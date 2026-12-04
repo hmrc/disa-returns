@@ -1,1 +1,1 @@
-POST       /monthly                   uk.gov.hmrc.disareturns.testOnly.controllers.TestOnlyMonthlyReturnController.delete()
+POST       /monthly                   uk.gov.hmrc.disareturns.testOnly.controllers.monthly.MonthlyReconciliationCallbackCleanupController.delete()

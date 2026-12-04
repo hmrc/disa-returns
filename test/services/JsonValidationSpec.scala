@@ -19,8 +19,8 @@ package utils
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.libs.json._
-import uk.gov.hmrc.disareturns.models.common._
-import uk.gov.hmrc.disareturns.models.isaAccounts.IsaType
+import uk.gov.hmrc.disareturns.models.common.MalformedJsonFailureErr
+import uk.gov.hmrc.disareturns.models.monthly.*
 import uk.gov.hmrc.disareturns.utils.JsonValidation
 
 import java.time.LocalDate
@@ -457,10 +457,10 @@ class JsonValidationSpec extends AnyWordSpec with Matchers {
 
     "return JsSuccess when isaType is LIFETIME" in {
       val json = JsString("LIFETIME")
-      JsonValidation.lifetimeIsaTypeReads.reads(json) shouldBe JsSuccess(IsaType.LIFETIME)
+      JsonValidation.lifetimeIsaTypeReads.reads(json) shouldBe JsSuccess(MonthlyReturnIsaType.LIFETIME)
     }
 
-    "return JsError when isaType is a different valid IsaType" in {
+    "return JsError when isaType is a valid non-lifetime ISA type" in {
       val json   = JsString("CASH")
       val result = JsonValidation.lifetimeIsaTypeReads.reads(json)
       result.isError shouldBe true
@@ -487,7 +487,7 @@ class JsonValidationSpec extends AnyWordSpec with Matchers {
     "return JsSuccess for non-LIFETIME ISA types" in {
       val validTypes = Seq("CASH", "STOCKS_AND_SHARES", "INNOVATIVE_FINANCE")
       validTypes.foreach { t =>
-        JsonValidation.standardIsaTypeReads.reads(JsString(t)) shouldBe JsSuccess(IsaType.withName(t))
+        JsonValidation.standardIsaTypeReads.reads(JsString(t)) shouldBe JsSuccess(MonthlyReturnIsaType.withName(t))
       }
     }
 

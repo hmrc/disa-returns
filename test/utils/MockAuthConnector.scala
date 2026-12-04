@@ -20,7 +20,7 @@ import org.mockito.ArgumentMatchers.{any, eq => eqTo}
 import org.mockito.Mockito.when
 import org.scalatestplus.mockito.MockitoSugar.mock
 import uk.gov.hmrc.auth.core._
-import uk.gov.hmrc.disareturns.config.Constants.{DelegatedAuthRule, EnrolmentKey, IdentifierKey}
+import uk.gov.hmrc.disareturns.utils.Constants.*
 import uk.gov.hmrc.auth.core.retrieve.{AgentInformation, Credentials, ~}
 
 import scala.concurrent.Future

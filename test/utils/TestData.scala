@@ -19,7 +19,7 @@ package utils
 import org.scalacheck.Gen
 import play.api.libs.json.{JsObject, Json}
 import uk.gov.hmrc.disareturns.models.common.{Month, UserDetails}
-import uk.gov.hmrc.disareturns.models.ppns.ReconciliationReportReadyNotification
+import uk.gov.hmrc.disareturns.models.monthly.MonthlyReconciliationReportReadyNotification
 
 trait TestData {
 
@@ -39,8 +39,8 @@ trait TestData {
 
   val testIsaManagerDetails: UserDetails.IsaManager = UserDetails.IsaManager(testGroupId, testCredId, testCredentialRole)
   val testAgentDetails:      UserDetails.Agent      = UserDetails.Agent(testGroupId, testAgentId, testAgentName)
-  val reconciliationReportReadyNotification: ReconciliationReportReadyNotification =
-    ReconciliationReportReadyNotification(returnResultsLocation = "some-location")
+  val reconciliationReportReadyNotification: MonthlyReconciliationReportReadyNotification =
+    MonthlyReconciliationReportReadyNotification(returnResultsLocation = "some-location")
 
   val lifetimeIsaSubscriptionJson: JsObject = Json.obj(
     "accountNumber"                       -> "STD000001",
