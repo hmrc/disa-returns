@@ -17,7 +17,7 @@
 package uk.gov.hmrc.disareturns.utils
 
 import play.api.libs.json._
-import uk.gov.hmrc.disareturns.models.common._
+import uk.gov.hmrc.disareturns.models.monthly.SecondLevelValidationError
 
 import scala.collection.Seq
 

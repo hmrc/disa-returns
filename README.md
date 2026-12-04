@@ -54,7 +54,7 @@ deployment configuration disables enrolment verification in External Test.
 ### Z-reference validation
 
 The `features.strict-z-reference-validation-enabled` flag controls the accepted Z-reference length. It defaults to
-`true`, which accepts `Z` followed by exactly four digits. When disabled, loose validation accepts references containing
+`true`, which accepts `Z` followed by four or six digits. When disabled, loose validation accepts references containing
 between four and eight digits. Validation is case-insensitive and valid references are normalized to uppercase.
 
 ### Monthly return error limit
@@ -93,6 +93,11 @@ Content-Type: application/json
 The endpoint deletes reconciliation-report-ready callback data only for the supplied normalized Z-references. It returns
 `204 No Content` on success and `400 Bad Request` for an empty or invalid body. It must not run during active traffic for
 those Z-references.
+
+### Notification contexts
+
+The `notificationContext` collection stores one recipient context per `(zReference, notificationType)`.
+`MonthlyReturn` is the only supported type.
 
 ### API Paths
 

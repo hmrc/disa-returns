@@ -24,6 +24,7 @@ import play.api.libs.ws.DefaultBodyWritables.writeableOf_String
 import play.api.libs.ws.WSResponse
 import play.api.test.Helpers.await
 import uk.gov.hmrc.disareturns.utils.BaseIntegrationSpec
+import uk.gov.hmrc.disareturns.utils.Constants.NdjsonContentType
 
 trait AgentAuthorisationBehaviours { self: BaseIntegrationSpec =>
 
@@ -49,7 +50,7 @@ trait AgentAuthorisationBehaviours { self: BaseIntegrationSpec =>
     stubStoreMonthlyReturn(OK, validZReference, taxYear, month)
     await(
       ws.url(s"http://localhost:$port/monthly/$validZReference")
-        .withHttpHeaders(testHeaders.filterNot(_._1 == CONTENT_TYPE) :+ (CONTENT_TYPE -> "application/x-ndjson")*)
+        .withHttpHeaders(testHeaders.filterNot(_._1 == CONTENT_TYPE) :+ (CONTENT_TYPE -> NdjsonContentType)*)
         .post(standardIsaSubscription + "\n")
     )
   }

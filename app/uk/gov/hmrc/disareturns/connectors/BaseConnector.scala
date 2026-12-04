@@ -17,21 +17,17 @@
 package uk.gov.hmrc.disareturns.connectors
 
 import cats.data.EitherT
-import com.typesafe.config.Config
-import org.apache.pekko.actor.ActorSystem
 import play.api.Logging
 import play.api.http.Status.INTERNAL_SERVER_ERROR
 import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.RequestBuilder
-import uk.gov.hmrc.http.{HttpException, HttpResponse, Retries, UpstreamErrorResponse}
+import uk.gov.hmrc.http.*
 
 import scala.concurrent.{ExecutionContext, Future}
 
-trait BaseConnector extends Logging with Retries {
+trait BaseConnector extends Logging {
 
-  implicit val ec:            ExecutionContext
-  override val configuration: Config
-  override val actorSystem:   ActorSystem
+  implicit val ec: ExecutionContext
 
   extension (requestBuilder: RequestBuilder)
     protected def executeOrFail: Future[HttpResponse] =
@@ -39,10 +35,6 @@ trait BaseConnector extends Logging with Retries {
         case Right(response) => Future.successful(response)
         case Left(error)     => Future.failed(error)
       }
-
-  protected def retryCondition: PartialFunction[Exception, Boolean] = { case UpstreamErrorResponse.Upstream5xxResponse(_) =>
-    true
-  }
 
   def read[A <: HttpResponse](response: Future[Either[UpstreamErrorResponse, A]], context: String): EitherT[Future, UpstreamErrorResponse, A] = {
     val recoveredResponse: Future[Either[UpstreamErrorResponse, A]] = response.recover {

@@ -22,8 +22,8 @@ import org.apache.pekko.actor.ActorSystem
 import play.api.libs.concurrent.Futures
 import uk.gov.hmrc.disareturns.AppInitialiser
 import uk.gov.hmrc.disareturns.controllers.actionBuilders.{AuthAction, AuthenticatedAuthAction, EnrolmentVerificationAuthAction}
-import uk.gov.hmrc.disareturns.services.{ReportingPeriodSource, SystemReportingPeriodSource}
-import uk.gov.hmrc.disareturns.testOnly.services.TestOnlySubmissionReportingPeriodSource
+import uk.gov.hmrc.disareturns.services.monthly.{MonthlyReportingPeriodSource, MonthlySystemReportingPeriodSource}
+import uk.gov.hmrc.disareturns.testOnly.services.monthly.MonthlySubmissionReportingPeriodSource
 import uk.gov.hmrc.disareturns.utils.{LooseZReferenceValidator, StrictZReferenceValidator, ZReferenceValidator}
 import uk.gov.hmrc.http.client.HttpClientV2
 
@@ -44,11 +44,11 @@ class Module extends AbstractModule {
 
   @Provides
   @Singleton
-  def provideReportingPeriodSource(
+  def provideMonthlyReportingPeriodSource(
     config:                   Config,
-    systemSource:             Provider[SystemReportingPeriodSource],
-    submissionOverrideSource: Provider[TestOnlySubmissionReportingPeriodSource]
-  ): ReportingPeriodSource =
+    systemSource:             Provider[MonthlySystemReportingPeriodSource],
+    submissionOverrideSource: Provider[MonthlySubmissionReportingPeriodSource]
+  ): MonthlyReportingPeriodSource =
     if (config.hasPath("application.router") && config.getString("application.router") == "testOnlyDoNotUseInAppConf.Routes") {
       submissionOverrideSource.get()
     } else {
