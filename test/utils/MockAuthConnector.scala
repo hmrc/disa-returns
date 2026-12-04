@@ -53,15 +53,18 @@ trait MockAuthConnector { self: TestData =>
     identifierKey: Option[String] = Some(IdentifierKey),
     zRef:          String = validZReference,
     state:         String = "Activated",
-    userDetails:   UserDetailsRetrievals = isaManagerRetrievals()
+    userDetails:   UserDetailsRetrievals = isaManagerRetrievals(),
+    enrolments:    Option[Enrolments] = None
   ): Unit = {
 
-    val enrolment = Enrolments(
-      Set(
-        Enrolment(
-          key = enrolmentKey,
-          identifiers = identifierKey.fold(Seq.empty[EnrolmentIdentifier])(key => Seq(EnrolmentIdentifier(key, zRef))),
-          state = state
+    val enrolment = enrolments.getOrElse(
+      Enrolments(
+        Set(
+          Enrolment(
+            key = enrolmentKey,
+            identifiers = identifierKey.fold(Seq.empty[EnrolmentIdentifier])(key => Seq(EnrolmentIdentifier(key, zRef))),
+            state = state
+          )
         )
       )
     )
