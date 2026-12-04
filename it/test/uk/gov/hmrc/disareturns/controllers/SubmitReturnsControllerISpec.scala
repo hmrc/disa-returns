@@ -37,13 +37,13 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
   )
 
   val validLifetimeIsaSubscription =
-    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":"Middle1","lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.01,"amountTransferredOut": 2500.21,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.31,"marketValueOfAccount":10000.31,"lisaQualifyingAddition":-5000.31,"lisaBonusClaim":5000.31}"""
+    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":"MiddleA","lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.01,"amountTransferredOut": 2500.21,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.31,"marketValueOfAccount":10000.31,"lisaQualifyingAddition":-5000.31,"lisaBonusClaim":5000.31}"""
   val validLifetimeIsaClosure =
-    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First2","middleName":"Middle2","lastName":"Last2","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":-5000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01"}"""
+    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstB","middleName":"MiddleB","lastName":"LastB","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":-5000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01"}"""
   val validStandardIsaSubscription =
-    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First3","middleName":"Middle3","lastName":"Last3","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstC","middleName":"MiddleC","lastName":"LastC","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
   val validStandardIsaClosure =
-    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First4","lastName":"Last4","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.99,"amountTransferredOut": 2500.99,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.99,"marketValueOfAccount":10000.99,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
+    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstD","lastName":"LastD","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.99,"amountTransferredOut": 2500.99,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.99,"marketValueOfAccount":10000.99,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
 
   "POST /monthly/:zReference" should {
 
@@ -85,7 +85,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
 
     "return 204 for successful submission - StandardIsaClosure when middleName is null" in {
       val validStandardIsaClosureMiddleNameNull =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First4","middleName": null,"lastName":"Last4","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.99,"amountTransferredOut": 2500.99,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.99,"marketValueOfAccount":10000.99,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstD","middleName": null,"lastName":"LastD","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.99,"amountTransferredOut": 2500.99,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.99,"marketValueOfAccount":10000.99,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       stubEnsureMonthlyReturnExists(CREATED, validZReference, testTaxYear, 9)
@@ -140,7 +140,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing accountNumber" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
       result.json.as[ErrorResponse] shouldBe NinoOrAccountNumMissingErr
@@ -150,7 +150,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid accountNumber" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":123,"nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":123,"nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
       result.json.as[ErrorResponse] shouldBe NinoOrAccountNumInvalidErr
@@ -160,7 +160,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid accountNumber that doesn't match the regex" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"=!","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"=!","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
       result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
@@ -178,7 +178,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing nino" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
       result.json.as[ErrorResponse] shouldBe NinoOrAccountNumMissingErr
@@ -187,7 +187,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid nino" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":123,"firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":123,"firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
       result.json.as[ErrorResponse] shouldBe NinoOrAccountNumInvalidErr
@@ -221,7 +221,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid nino that doesn't match the regex" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
       result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
@@ -239,7 +239,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid first name" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":123,"middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":123,"middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -256,10 +256,214 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
       )
     }
 
+    "return 400 with correct error response body when first name contains invalid characters" in {
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      val standardIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean2","middleName":"Peter","lastName":"Smith","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+
+      val result = submitMonthlyReturnRequest(standardIsaSubscription)
+
+      result.status shouldBe BAD_REQUEST
+      result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
+        errors = Seq(
+          SecondLevelValidationError(
+            nino = "AB000001C",
+            accountNumber = "STD000001",
+            code = "INVALID_FIRST_NAME",
+            message = "First name is not formatted correctly"
+          )
+        )
+      )
+    }
+
+    "return 400 with correct error response body when first name is longer than 99 characters" in {
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      val standardIsaSubscription =
+        s"""{"accountNumber":"STD000001","nino":"AB000001C","firstName":"${"a" * 100}","middleName":"Peter","lastName":"Smith","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+
+      val result = submitMonthlyReturnRequest(standardIsaSubscription)
+
+      result.status shouldBe BAD_REQUEST
+      result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
+        errors = Seq(
+          SecondLevelValidationError(
+            nino = "AB000001C",
+            accountNumber = "STD000001",
+            code = "INVALID_FIRST_NAME",
+            message = "First name is not formatted correctly"
+          )
+        )
+      )
+    }
+
+    "return 400 with correct error response body when middle name contains invalid characters" in {
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      val standardIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean","middleName":"Peter_James","lastName":"Smith","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+
+      val result = submitMonthlyReturnRequest(standardIsaSubscription)
+
+      result.status shouldBe BAD_REQUEST
+      result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
+        errors = Seq(
+          SecondLevelValidationError(
+            nino = "AB000001C",
+            accountNumber = "STD000001",
+            code = "INVALID_MIDDLE_NAME",
+            message = "Middle name is not formatted correctly"
+          )
+        )
+      )
+    }
+
+    "return 400 with correct error response body when middle name is empty" in {
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      val standardIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean","middleName":"","lastName":"Smith","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+
+      val result = submitMonthlyReturnRequest(standardIsaSubscription)
+
+      result.status shouldBe BAD_REQUEST
+      result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
+        errors = Seq(
+          SecondLevelValidationError(
+            nino = "AB000001C",
+            accountNumber = "STD000001",
+            code = "INVALID_MIDDLE_NAME",
+            message = "Middle name is not formatted correctly"
+          )
+        )
+      )
+    }
+
+    "return 400 with correct error response body when last name contains invalid characters" in {
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      val standardIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean","middleName":"Peter","lastName":"Smith.","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+
+      val result = submitMonthlyReturnRequest(standardIsaSubscription)
+
+      result.status shouldBe BAD_REQUEST
+      result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
+        errors = Seq(
+          SecondLevelValidationError(
+            nino = "AB000001C",
+            accountNumber = "STD000001",
+            code = "INVALID_LAST_NAME",
+            message = "Last name is not formatted correctly"
+          )
+        )
+      )
+    }
+
+    "return 400 with correct error response body when last name is shorter than 2 characters" in {
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      val standardIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean","middleName":"Peter","lastName":"S","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+
+      val result = submitMonthlyReturnRequest(standardIsaSubscription)
+
+      result.status shouldBe BAD_REQUEST
+      result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
+        errors = Seq(
+          SecondLevelValidationError(
+            nino = "AB000001C",
+            accountNumber = "STD000001",
+            code = "INVALID_LAST_NAME",
+            message = "Last name is not formatted correctly"
+          )
+        )
+      )
+    }
+
+    "return 400 with correct error response body when amount transferred in is above the maximum amount" in {
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      val standardIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean","middleName":"Peter","lastName":"Smith","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 99999999999999.99,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+
+      val result = submitMonthlyReturnRequest(standardIsaSubscription)
+
+      result.status shouldBe BAD_REQUEST
+      result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
+        errors = Seq(
+          SecondLevelValidationError(
+            nino = "AB000001C",
+            accountNumber = "STD000001",
+            code = "INVALID_AMOUNT_TRANSFERRED_IN",
+            message = "Amount transferred in is not formatted correctly"
+          )
+        )
+      )
+    }
+
+    "return 400 with correct error response body when lisa qualifying addition is above the maximum amount" in {
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      val lifetimeIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean","middleName":"Peter","lastName":"Smith","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":99999999999999.99,"lisaBonusClaim":5000.00}"""
+
+      val result = submitMonthlyReturnRequest(lifetimeIsaSubscription)
+
+      result.status shouldBe BAD_REQUEST
+      result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
+        errors = Seq(
+          SecondLevelValidationError(
+            nino = "AB000001C",
+            accountNumber = "STD000001",
+            code = "INVALID_LISA_QUALIFYING_ADDITION",
+            message = "Lisa qualifying addition is not formatted correctly"
+          )
+        )
+      )
+    }
+
+    "return 400 with correct error response body when lisa bonus claim is below the minimum amount" in {
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      val lifetimeIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean","middleName":"Peter","lastName":"Smith","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":-99999999999999.99}"""
+
+      val result = submitMonthlyReturnRequest(lifetimeIsaSubscription)
+
+      result.status shouldBe BAD_REQUEST
+      result.json.as[ErrorResponse] shouldBe SecondLevelValidationResponse(
+        errors = Seq(
+          SecondLevelValidationError(
+            nino = "AB000001C",
+            accountNumber = "STD000001",
+            code = "INVALID_LISA_BONUS_CLAIM",
+            message = "Lisa bonus claim is not formatted correctly"
+          )
+        )
+      )
+    }
+
+    "return 204 when amounts are at the maximum amount and lisa amounts are at the minimum amount" in {
+      val lifetimeIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean","middleName":"Peter","lastName":"Smith","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn":99999999999999.98,"amountTransferredOut":99999999999999.98,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":99999999999999.98,"marketValueOfAccount":99999999999999.98,"lisaQualifyingAddition":-99999999999999.98,"lisaBonusClaim":-99999999999999.98}"""
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      stubEnsureMonthlyReturnExists(CREATED, validZReference, testTaxYear, 9)
+      stubStoreMonthlyReturnWithBodyAssert(OK, validZReference, testTaxYear, 9, lifetimeIsaSubscription)
+
+      val result = submitMonthlyReturnRequest(lifetimeIsaSubscription)
+
+      result.status shouldBe NO_CONTENT
+    }
+
+    "return 204 when names contain spaces, apostrophes and hyphens" in {
+      val standardIsaSubscription =
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"Jean-Pierre","middleName":"Peter James","lastName":"O'Neil-Smith","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+      stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
+      stubEnsureMonthlyReturnExists(CREATED, validZReference, testTaxYear, 9)
+      stubStoreMonthlyReturnWithBodyAssert(OK, validZReference, testTaxYear, 9, standardIsaSubscription)
+
+      val result = submitMonthlyReturnRequest(standardIsaSubscription)
+
+      result.status shouldBe NO_CONTENT
+    }
+
     "return 400 with correct error response when request body is missing first name" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -279,7 +483,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid middle name" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":123,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":123,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -299,7 +503,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid last name" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":123,"dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":123,"dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -319,7 +523,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing last name" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidJson =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidJson)
 
@@ -351,21 +555,21 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with only the configured maximum of 200 errors when 70 records each have 3 errors (missing last name, amount transferred in and amount transferred out)" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val lineWithThreeErrors =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(Seq.fill(70)(lineWithThreeErrors).mkString("\n"))
 
       result.status shouldBe BAD_REQUEST
       result.json.as[ErrorResponse] match {
         case response: SecondLevelValidationResponse => response.errors should have size 200
-        case other                                   => fail(s"Unexpected error response: $other")
+        case other => fail(s"Unexpected error response: $other")
       }
     }
 
     "return 400 with correct error response body when request body has invalid DOB - wrong format" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-0-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-0-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -385,7 +589,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid DOB - JsNumber" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":123,"isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":123,"isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -405,7 +609,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing DOB" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -425,7 +629,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid ISA type" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"INVALID","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"INVALID","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -445,7 +649,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has an invalid standard ISA type for LifetimeIsaClosure" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":-5000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01"}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":-5000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01"}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaClosure)
 
@@ -465,7 +669,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has an invalid standard ISA type for LifetimeIsaSubscription" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"INNOVATIVE_FINANCE","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"INNOVATIVE_FINANCE","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -485,7 +689,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has an invalid lifetime ISA type for StandardIsaSubscription" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaSubscription)
 
@@ -505,7 +709,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has an invalid lifetime ISA type for StandardIsaClosure" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"LIFETIME","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"LIFETIME","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -525,7 +729,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has a missing ISA type for LifetimeIsaClosure" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":-5000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01"}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":-5000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01"}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaClosure)
 
@@ -545,7 +749,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has a missing ISA type for LifetimeIsaSubscription" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -565,7 +769,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has a missing ISA type for StandardIsaSubscription" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaSubscription)
 
@@ -585,7 +789,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has a missing ISA type for StandardIsaClosure" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"LIFETIME","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"LIFETIME","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -605,7 +809,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid dateOfLastSubscription" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-1","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-1","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
           .strip()
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
@@ -626,7 +830,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing dateOfLastSubscription" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -646,7 +850,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid dateOfFirstSubscription" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-1","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-1","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -666,7 +870,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing amountTransferredIn" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -686,7 +890,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid amountTransferredIn" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn":2500.0,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn":2500.0,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -706,7 +910,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has a negative amountTransferredIn" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn":-20.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn":-20.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -726,7 +930,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing amountTransferredOut" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -746,7 +950,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid amountTransferredOut" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut":2500.0,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut":2500.0,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -766,7 +970,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has a negative amountTransferredOut" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn":20.00,"amountTransferredOut": -2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn":20.00,"amountTransferredOut": -2500.00,"dateOfFirstSubscription":"2025-06-11","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -786,7 +990,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing dateOfFirstSubscription" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -806,7 +1010,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid totalCurrentYearSubscriptionsToDate" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":"Invalid","marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":"Invalid","marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -826,7 +1030,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has a negative totalCurrentYearSubscriptionsToDate" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":"-20.00","marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":"-20.00","marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -846,7 +1050,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing totalCurrentYearSubscriptionsToDate" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -866,7 +1070,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid marketValueOfAccount" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.0,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.0,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -886,7 +1090,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has a negative marketValueOfAccount" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":-10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":-10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -906,7 +1110,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing marketValueOfAccount" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -926,7 +1130,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid lisaQualifyingAddition" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":"money","lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":"money","lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -946,7 +1150,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing lisaQualifyingAddition" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaBonusClaim":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaBonusClaim":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -966,7 +1170,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid lisaBonusClaim" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":"money"}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":"money"}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -986,7 +1190,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing lisaBonusClaim" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaSubscription =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaSubscription)
 
@@ -1006,7 +1210,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid flexibleIsa" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":123}""".stripMargin
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":123}""".stripMargin
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -1026,7 +1230,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing flexibleIsa" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01"}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01"}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -1046,7 +1250,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid closureDate" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-1","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-1","flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -1066,7 +1270,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing closureDate" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -1086,7 +1290,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid reasonForClosure" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"INVALID","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"INVALID","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -1106,7 +1310,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid ALL_FUNDS_WITHDRAWN reasonForClosure for a standard ISA" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"ALL_FUNDS_WITHDRAWN","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"ALL_FUNDS_WITHDRAWN","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -1126,7 +1330,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid TRANSFERRED_IN_FULL reasonForClosure for a standard ISA" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"TRANSFERRED_IN_FULL","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"TRANSFERRED_IN_FULL","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -1146,7 +1350,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body when request body has invalid reasonForClosure for a Lifetime ISA" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidLifetimeIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":-5000.00,"reasonForClosure":"INVALID","closureDate":"2025-06-01"}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfFirstSubscription":"2025-06-01","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"lisaQualifyingAddition":5000.00,"lisaBonusClaim":-5000.00,"reasonForClosure":"INVALID","closureDate":"2025-06-01"}"""
 
       val result = submitMonthlyReturnRequest(invalidLifetimeIsaClosure)
 
@@ -1166,7 +1370,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when request body is missing reasonForClosure" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"closureDate":"2025-06-01","flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -1185,9 +1389,9 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
 
     "return 400 with correct error response when request payload is missing/invalid fields on each submitted ISA account" in {
       val invalidStandardIsaClosure1 =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":123,"middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":123,"middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
       val invalidStandardIsaClosure2 =
-        """{"accountNumber":"STD000002","nino":"AB000002C","firstName":"First1","middleName":null,"dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000002","nino":"AB000002C","firstName":"FirstA","middleName":null,"dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure1 + "\n" + invalidStandardIsaClosure2 + "\n")
@@ -1212,9 +1416,9 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
 
     "return 400 with correct error response when first NDJSON line has second-level field validation error & second NDJSON line has invalid nino (first level validation) error" in {
       val invalidStandardIsaClosure1 =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":123,"middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":123,"middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
       val invalidStandardIsaClosure2 =
-        """{"accountNumber":"STD000002","nino":233,"firstName":"First1","middleName":null, "lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000002","nino":233,"firstName":"FirstA","middleName":null, "lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure1 + "\n" + invalidStandardIsaClosure2 + "\n")
@@ -1224,9 +1428,9 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
 
     "return 400 with correct error response when first NDJSON line has second-level field validation error & second NDJSON line has missing nino (first level validation) error" in {
       val invalidStandardIsaClosure1 =
-        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":123,"middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","firstName":123,"middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
       val invalidStandardIsaClosure2 =
-        """{"accountNumber":"STD000002","firstName":"First1","middleName":null, "lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000002","firstName":"FirstA","middleName":null, "lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure1 + "\n" + invalidStandardIsaClosure2 + "\n")
@@ -1237,7 +1441,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response when duplicate nino fields are provided in a single IsaAccount" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidStandardIsaClosure =
-        """{"accountNumber":"STD000001","nino":"AB000001C","nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
+        """{"accountNumber":"STD000001","nino":"AB000001C","nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"reasonForClosure":"CANCELLED","closureDate":"2025-06-01","flexibleIsa":false}"""
 
       val result = submitMonthlyReturnRequest(invalidStandardIsaClosure)
 
@@ -1257,7 +1461,7 @@ class SubmitReturnsControllerISpec extends BaseIntegrationSpec {
     "return 400 with correct error response body request body when json is malformed" in {
       stubMonthlyReturnReportingStatus(status = OK, reportingWindowOpen = true, obligationClosed = false)
       val invalidJson =
-        """{"accountNumber":MALFORMEDJSON,"nino":"AB000001C","firstName":"First1","middleName":null,"lastName":"Last1","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"dateOfFirstSubscription":"2025-06-01","closureDate":"2025-06-01", "lisaQualifyingAddition":"10000.00", "lisaBonusClaim":"10000.00"}"""
+        """{"accountNumber":MALFORMEDJSON,"nino":"AB000001C","firstName":"FirstA","middleName":null,"lastName":"LastA","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"dateOfFirstSubscription":"2025-06-01","closureDate":"2025-06-01", "lisaQualifyingAddition":"10000.00", "lisaBonusClaim":"10000.00"}"""
 
       val result = submitMonthlyReturnRequest(invalidJson)
 

@@ -49,9 +49,9 @@ object LifetimeIsaClosure {
   implicit val reads: Reads[LifetimeIsaClosure] = (
     (__ \ "accountNumber").read(accountNumberReads) and
       (__ \ "nino").read(ninoReads) and
-      (__ \ "firstName").read[String] and
-      (__ \ "middleName").readNullable[String] and
-      (__ \ "lastName").read[String] and
+      (__ \ "firstName").read(nameReads) and
+      (__ \ "middleName").readNullable(nameReads) and
+      (__ \ "lastName").read(surnameReads) and
       (__ \ "dateOfBirth").read[LocalDate] and
       (__ \ "amountTransferredIn").read(twoDecimalNumNonNegative) and
       (__ \ "amountTransferredOut").read(twoDecimalNumNonNegative) and

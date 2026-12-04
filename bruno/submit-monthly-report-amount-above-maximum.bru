@@ -1,0 +1,30 @@
+meta {
+  name: Submit monthly report data - amount above maximum
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{API_BASE}}/obligations/declaration/isa/return/monthly/{{zReference}}
+  body: text
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-ndjson
+  X-Client-ID: {{clientId}}
+}
+
+body:text {
+  {"accountNumber":"STD000001","nino":"AB000001C","firstName":"First","middleName":"Middle","lastName":"Last","dateOfBirth":"1980-01-02","isaType":"LIFETIME","amountTransferredIn":99999999999999.99,"amountTransferredOut":200.00,"dateOfFirstSubscription":"2025-04-06","dateOfLastSubscription":"2025-04-06","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":15000.00,"lisaQualifyingAddition":1000.00,"lisaBonusClaim":1000.00}
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq VALIDATION_FAILURE
+  res.body.errors[0].code: eq INVALID_AMOUNT_TRANSFERRED_IN
+}
+
+docs {
+  amountTransferredIn is 99999999999999.99, one penny above the maximum of 99999999999999.98.
+}
