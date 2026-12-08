@@ -21,7 +21,8 @@ import play.api.mvc.Result
 import play.api.http.Status.UNPROCESSABLE_ENTITY
 import play.api.mvc.Results
 import play.api.mvc.Results.{BadRequest, Forbidden, InternalServerError, NotFound, Unauthorized}
-import uk.gov.hmrc.disareturns.models.common._
+import uk.gov.hmrc.disareturns.models.common.*
+import uk.gov.hmrc.disareturns.models.monthly.*
 
 object HttpHelper {
   def toHttpError(error: ErrorResponse): Result = error match {

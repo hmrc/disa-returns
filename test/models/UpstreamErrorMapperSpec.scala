@@ -20,7 +20,8 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.http.Status.{CONFLICT, MULTI_STATUS, UNPROCESSABLE_ENTITY}
 import play.mvc.Http.Status
-import uk.gov.hmrc.disareturns.models.common.{InternalServerErr, MonthlyReturnNotSubmitted, ObligationClosed, ReportingWindowClosed, UnauthorisedErr}
+import uk.gov.hmrc.disareturns.models.common.*
+import uk.gov.hmrc.disareturns.models.monthly.*
 import uk.gov.hmrc.disareturns.utils.UpstreamErrorMapper
 import uk.gov.hmrc.http.UpstreamErrorResponse
 

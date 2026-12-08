@@ -18,6 +18,7 @@ package models
 
 import play.api.libs.json._
 import uk.gov.hmrc.disareturns.models.common._
+import uk.gov.hmrc.disareturns.models.monthly.*
 import utils.BaseUnitSpec
 
 class ErrorResponseSpec extends BaseUnitSpec {

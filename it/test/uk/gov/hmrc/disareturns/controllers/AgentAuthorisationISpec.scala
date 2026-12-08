@@ -24,8 +24,9 @@ import play.api.libs.ws.DefaultBodyWritables.writeableOf_String
 import play.api.libs.ws.WSResponse
 import play.api.test.Helpers.await
 import uk.gov.hmrc.auth.core.AffinityGroup
-import uk.gov.hmrc.disareturns.config.Constants.{AgentEnrolmentKey, EnrolmentKey}
+import uk.gov.hmrc.disareturns.utils.Constants.{AgentEnrolmentKey, EnrolmentKey}
 import uk.gov.hmrc.disareturns.utils.BaseIntegrationSpec
+import uk.gov.hmrc.disareturns.utils.Constants.NdjsonContentType
 
 trait AgentAuthorisationBehaviours { self: BaseIntegrationSpec =>
 
@@ -33,7 +34,7 @@ trait AgentAuthorisationBehaviours { self: BaseIntegrationSpec =>
   private val month   = 9
 
   private val standardIsaSubscription =
-    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"First3","middleName":"Middle3","lastName":"Last3","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
+    """{"accountNumber":"STD000001","nino":"AB000001C","firstName":"FirstC","middleName":"MiddleC","lastName":"LastC","dateOfBirth":"1980-01-02","isaType":"STOCKS_AND_SHARES","amountTransferredIn": 2500.00,"amountTransferredOut": 2500.00,"dateOfLastSubscription":"2025-06-01","totalCurrentYearSubscriptionsToDate":2500.00,"marketValueOfAccount":10000.00,"flexibleIsa":false}"""
 
   private val boxResponseJson =
     s"""{"boxId":"boxId1","boxName":"Test_Box","boxCreator":{"clientId":"$testClientId"},"applicationId":"applicationId"}"""
@@ -51,7 +52,7 @@ trait AgentAuthorisationBehaviours { self: BaseIntegrationSpec =>
     stubStoreMonthlyReturn(OK, validZReference, taxYear, month)
     await(
       ws.url(s"http://localhost:$port/monthly/$validZReference")
-        .withHttpHeaders(testHeaders.filterNot(_._1 == CONTENT_TYPE) :+ (CONTENT_TYPE -> "application/x-ndjson")*)
+        .withHttpHeaders(testHeaders.filterNot(_._1 == CONTENT_TYPE) :+ (CONTENT_TYPE -> NdjsonContentType)*)
         .post(standardIsaSubscription + "\n")
     )
   }

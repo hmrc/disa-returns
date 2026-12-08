@@ -19,7 +19,7 @@ package utils
 import org.scalacheck.Gen
 import play.api.libs.json.{JsObject, Json}
 import uk.gov.hmrc.disareturns.models.common.{Month, UserDetails}
-import uk.gov.hmrc.disareturns.models.ppns.ReconciliationReportReadyNotification
+import uk.gov.hmrc.disareturns.models.monthly.MonthlyReconciliationReportReadyNotification
 
 trait TestData {
 
@@ -39,15 +39,15 @@ trait TestData {
 
   val testIsaManagerDetails: UserDetails.IsaManager = UserDetails.IsaManager(testGroupId, testCredId, testCredentialRole)
   val testAgentDetails:      UserDetails.Agent      = UserDetails.Agent(testGroupId, testAgentId, testAgentName)
-  val reconciliationReportReadyNotification: ReconciliationReportReadyNotification =
-    ReconciliationReportReadyNotification(returnResultsLocation = "some-location")
+  val reconciliationReportReadyNotification: MonthlyReconciliationReportReadyNotification =
+    MonthlyReconciliationReportReadyNotification(returnResultsLocation = "some-location")
 
   val lifetimeIsaSubscriptionJson: JsObject = Json.obj(
     "accountNumber"                       -> "STD000001",
     "nino"                                -> "AB000001C",
-    "firstName"                           -> "First1",
-    "middleName"                          -> "Middle1",
-    "lastName"                            -> "Last1",
+    "firstName"                           -> "FirstA",
+    "middleName"                          -> "MiddleA",
+    "lastName"                            -> "LastA",
     "dateOfBirth"                         -> "1980-01-02",
     "isaType"                             -> "LIFETIME",
     "amountTransferredIn"                 -> 2500.11,
@@ -63,9 +63,9 @@ trait TestData {
   val lifetimeIsaClosureJson: JsObject = Json.obj(
     "accountNumber"                       -> "STD000001",
     "nino"                                -> "AB000001C",
-    "firstName"                           -> "First1",
-    "middleName"                          -> "Middle1",
-    "lastName"                            -> "Last1",
+    "firstName"                           -> "FirstA",
+    "middleName"                          -> "MiddleA",
+    "lastName"                            -> "LastA",
     "dateOfBirth"                         -> "1980-01-02",
     "isaType"                             -> "LIFETIME",
     "amountTransferredIn"                 -> 2500.11,
@@ -83,9 +83,9 @@ trait TestData {
   val standardIsaSubscriptionJson: JsObject = Json.obj(
     "accountNumber"                       -> "STD000001",
     "nino"                                -> "AB000001C",
-    "firstName"                           -> "First1",
-    "middleName"                          -> "Middle1",
-    "lastName"                            -> "Last1",
+    "firstName"                           -> "FirstA",
+    "middleName"                          -> "MiddleA",
+    "lastName"                            -> "LastA",
     "dateOfBirth"                         -> "1980-01-02",
     "isaType"                             -> "STOCKS_AND_SHARES",
     "amountTransferredIn"                 -> 2500.11,
@@ -99,9 +99,9 @@ trait TestData {
   val standardIsaClosureJson: JsObject = Json.obj(
     "accountNumber"                       -> "STD000001",
     "nino"                                -> "AB000001C",
-    "firstName"                           -> "First1",
-    "middleName"                          -> "Middle1",
-    "lastName"                            -> "Last1",
+    "firstName"                           -> "FirstA",
+    "middleName"                          -> "MiddleA",
+    "lastName"                            -> "LastA",
     "dateOfBirth"                         -> "1980-01-02",
     "isaType"                             -> "STOCKS_AND_SHARES",
     "amountTransferredIn"                 -> 2500.11,

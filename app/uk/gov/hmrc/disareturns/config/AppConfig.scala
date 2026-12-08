@@ -24,12 +24,12 @@ import javax.inject.{Inject, Singleton}
 @Singleton
 class AppConfig @Inject() (configuration: Configuration, config: ServicesConfig) {
 
-  lazy val ppnsBaseUrl:        String = config.baseUrl(serviceName = "ppns")
-  lazy val npsBaseUrl:         String = config.baseUrl(serviceName = "nps")
-  lazy val submissionBaseUrl:  String = config.baseUrl(serviceName = "disa-returns-submission")
-  lazy val internalAuthUrl:    String = config.baseUrl(serviceName = "internal-auth")
-  lazy val selfHost:           String = config.baseUrl(serviceName = "self")
-  lazy val disaAccountBaseUrl: String = config.baseUrl(serviceName = "disa-account")
+  lazy val ppnsBaseUrl:          String = config.baseUrl(serviceName = "ppns")
+  lazy val disaReportingBaseUrl: String = config.baseUrl(serviceName = "disa-reporting")
+  lazy val submissionBaseUrl:    String = config.baseUrl(serviceName = "disa-returns-submission")
+  lazy val internalAuthUrl:      String = config.baseUrl(serviceName = "internal-auth")
+  lazy val selfHost:             String = config.baseUrl(serviceName = "self")
+  lazy val disaAccountBaseUrl:   String = config.baseUrl(serviceName = "disa-account")
 
   lazy val appName: String = configuration.get[String]("appName")
 

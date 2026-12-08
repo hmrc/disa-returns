@@ -29,7 +29,7 @@ import uk.gov.hmrc.auth.core.retrieve.Retrieval
 import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals._
 import uk.gov.hmrc.auth.core.retrieve.{AgentInformation, ~}
 import uk.gov.hmrc.auth.core.{AffinityGroup, BearerTokenExpired, Enrolment, Enrolments, UnsupportedAuthProvider}
-import uk.gov.hmrc.disareturns.config.Constants.{AgentEnrolmentKey, EnrolmentKey, IdentifierKey}
+import uk.gov.hmrc.disareturns.utils.Constants.{AgentEnrolmentKey, EnrolmentKey, IdentifierKey}
 import uk.gov.hmrc.disareturns.controllers.actionBuilders.{AuthenticatedAuthAction, EnrolmentVerificationAuthAction}
 import uk.gov.hmrc.disareturns.models.common.{IdentifierRequest, InternalServerErr, UnauthorisedErr, UserDetails}
 import utils.BaseUnitSpec

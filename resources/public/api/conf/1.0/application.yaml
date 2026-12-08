@@ -121,12 +121,12 @@ paths:
         - name: zReference
           in: path
           description: |
-            A unique identifier assigned by HMRC to each approved ISA manager. Format: 'Zxxxx'.
+            A unique identifier assigned by HMRC to each approved ISA manager. Format: 'Zxxxx' or 'Zxxxxxx'.
           required: true
           style: simple
           explode: false
           schema:
-            pattern: ^[zZ][0-9]{4}$
+            pattern: ^[zZ]([0-9]{4}|[0-9]{6})$
             type: string
             example: Z1234
         - $ref: '#/components/parameters/acceptHeader'
@@ -235,12 +235,12 @@ paths:
         - name: zReference
           in: path
           description: |
-            A unique identifier assigned by HMRC to each approved ISA manager. Format: 'Zxxxx'.
+            A unique identifier assigned by HMRC to each approved ISA manager. Format: 'Zxxxx' or 'Zxxxxxx'.
           required: true
           style: simple
           explode: false
           schema:
-            pattern: ^[zZ][0-9]{4}$
+            pattern: ^[zZ]([0-9]{4}|[0-9]{6})$
             type: string
             example: Z1234
         - $ref: '#/components/parameters/acceptHeader'
@@ -370,12 +370,12 @@ paths:
         - name: zReference
           in: path
           description: |
-            A unique identifier assigned by HMRC to each approved ISA manager. Format: 'Zxxxx'.
+            A unique identifier assigned by HMRC to each approved ISA manager. Format: 'Zxxxx' or 'Zxxxxxx'.
           required: true
           style: simple
           explode: false
           schema:
-            pattern: ^[zZ][0-9]{4}$
+            pattern: ^[zZ]([0-9]{4}|[0-9]{6})$
             type: string
             example: Z1234
         - name: cursor
@@ -527,24 +527,38 @@ components:
       properties:
         accountNumber:
           type: string
-          description: The account number of the ISA account.
+          description: The account number of the ISA account. Letters, numbers, spaces, forward slashes, colons and hyphens only.
           example: "12345678"
+          minLength: 1
+          maxLength: 20
+          pattern: "^[A-Za-z0-9 /:-]{1,20}$"
         nino:
           type: string
-          description: The National Insurance number of the account holder.
+          description: The National Insurance number of the account holder. The suffix letter is optional.
           example: AB123456C
-          pattern: ^((?!(BG|GB|KN|NK|NT|TN|ZZ)|(D|F|I|Q|U|V)[A-Z]|[A-Z](D|F|I|O|Q|U|V))[A-Z]{2})[0-9]{6}[A-D]?$
+          minLength: 8
+          maxLength: 9
+          pattern: "^((?:[ACEHJLMOPRSWXY][A-CEGHJ-NPR-TW-Z]|B[A-CEHJ-NPR-TW-Z]|G[ACEGHJ-NPR-TW-Z]|[KT][A-CEGHJ-MPR-TW-Z]|N[A-CEGHJL-NPR-SW-Z]|Z[A-CEGHJ-NPR-TW-Y])[0-9]{6}[A-D]?)$"
         firstName:
           type: string
-          description: The first name of the account holder.
+          description: The first name of the account holder. Letters, spaces, apostrophes and hyphens only.
           example: John
+          minLength: 1
+          maxLength: 99
+          pattern: "^([A-Za-z '-])+$"
         middleName:
           type: string
-          description: The middle name of the account holder.
+          description: The middle name(s) of the account holder, separated by spaces where there are multiple. Letters, spaces, apostrophes and hyphens only.
+          minLength: 1
+          maxLength: 99
+          pattern: "^([A-Za-z '-])+$"
         lastName:
           type: string
-          description: The last name of the account holder.
+          description: The last name of the account holder. Letters, spaces, apostrophes and hyphens only.
           example: Smith
+          minLength: 2
+          maxLength: 99
+          pattern: "^([A-Za-z '-])+$"
         dateOfBirth:
           type: string
           format: date
@@ -554,14 +568,18 @@ components:
         amountTransferredIn:
           type: number
           format: double
-          description: Total value transferred in.
+          description: Total value transferred in. Must have exactly 2 decimal places.
           example: 3000.00
+          minimum: 0
+          maximum: 99999999999999.98
           pattern: ^\d+\.\d{2}$
         amountTransferredOut:
           type: number
           format: double
-          description: Total value transferred out.
+          description: Total value transferred out. Must have exactly 2 decimal places.
           example: 3000.00
+          minimum: 0
+          maximum: 99999999999999.98
           pattern: ^\d+\.\d{2}$
         dateOfLastSubscription:
           type: string
@@ -572,8 +590,10 @@ components:
         totalCurrentYearSubscriptionsToDate:
           type: number
           format: double
-          description: Total value of current-year subscriptions to the ISA account.
+          description: Total value of current-year subscriptions to the ISA account. Must have exactly 2 decimal places.
           example: 5000.00
+          minimum: 0
+          maximum: 99999999999999.98
           pattern: ^\d+\.\d{2}$
         marketValueOfAccount:
           type: number
@@ -605,14 +625,18 @@ components:
                   lisaQualifyingAddition:
                     type: number
                     format: double
-                    description: The amount of the current subscription that qualifies for a LISA bonus.
+                    description: The amount of the current subscription that qualifies for a LISA bonus. Must have exactly 2 decimal places.
                     example: 1000.00
+                    minimum: -99999999999999.98
+                    maximum: 99999999999999.98
                     pattern: ^-?\d+\.\d{2}$
                   lisaBonusClaim:
                     type: number
                     format: double
-                    description: The amount being claimed as a LISA bonus.
+                    description: The amount being claimed as a LISA bonus. Must have exactly 2 decimal places.
                     example: 1000.00
+                    minimum: -99999999999999.98
+                    maximum: 99999999999999.98
                     pattern: ^-?\d+\.\d{2}$
                 required: [ isaType, dateOfFirstSubscription, lisaQualifyingAddition, lisaBonusClaim, amountTransferredIn, amountTransferredOut ]
           - title: Lifetime ISA - Closure
@@ -650,14 +674,18 @@ components:
                   lisaQualifyingAddition:
                     type: number
                     format: double
-                    description: The amount of the current subscription that qualifies for a LISA bonus.
+                    description: The amount of the current subscription that qualifies for a LISA bonus. Must have exactly 2 decimal places.
                     example: 1000.00
+                    minimum: -99999999999999.98
+                    maximum: 99999999999999.98
                     pattern: ^-?\d+\.\d{2}$
                   lisaBonusClaim:
                     type: number
                     format: double
-                    description: The amount being claimed as a LISA bonus.
+                    description: The amount being claimed as a LISA bonus. Must have exactly 2 decimal places.
                     example: 1000.00
+                    minimum: -99999999999999.98
+                    maximum: 99999999999999.98
                     pattern: ^-?\d+\.\d{2}$
                 required: [ isaType, dateOfFirstSubscription, closureDate, reasonForClosure, lisaQualifyingAddition, lisaBonusClaim ]
           - title: Standard ISA - Subscription
