@@ -20,6 +20,7 @@ import play.api.Logging
 import play.api.http.Status.*
 import play.api.libs.json.Json
 import uk.gov.hmrc.disareturns.models.common.*
+import uk.gov.hmrc.disareturns.models.monthly.*
 import uk.gov.hmrc.http.UpstreamErrorResponse
 
 import scala.util.Try

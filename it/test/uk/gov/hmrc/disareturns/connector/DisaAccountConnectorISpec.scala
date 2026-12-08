@@ -25,7 +25,7 @@ import uk.gov.hmrc.http.UpstreamErrorResponse
 
 class DisaAccountConnectorISpec extends BaseIntegrationSpec {
 
-  private val connector        = app.injector.instanceOf[DisaAccountConnector]
+  private val connector        = inject[DisaAccountConnector]
   private val registrationPath = s"/disa-account/registration/$validZReference"
 
   "DisaAccountConnector.getCompanyName" should {

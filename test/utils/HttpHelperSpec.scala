@@ -21,7 +21,8 @@ import org.scalatest.wordspec.AnyWordSpec
 import play.api.libs.json.Json
 import play.api.mvc.Result
 import play.api.test.Helpers._
-import uk.gov.hmrc.disareturns.models.common._
+import uk.gov.hmrc.disareturns.models.common.*
+import uk.gov.hmrc.disareturns.models.monthly.*
 import uk.gov.hmrc.disareturns.utils.HttpHelper
 
 import scala.concurrent.Future

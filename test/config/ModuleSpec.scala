@@ -21,8 +21,8 @@ import org.scalatest.wordspec.AnyWordSpec
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.Helpers.running
 import uk.gov.hmrc.disareturns.controllers.actionBuilders.{AuthAction, AuthenticatedAuthAction, EnrolmentVerificationAuthAction}
-import uk.gov.hmrc.disareturns.services.{ReportingPeriodSource, SystemReportingPeriodSource}
-import uk.gov.hmrc.disareturns.testOnly.services.TestOnlySubmissionReportingPeriodSource
+import uk.gov.hmrc.disareturns.services.monthly.{MonthlyReportingPeriodSource, MonthlySystemReportingPeriodSource}
+import uk.gov.hmrc.disareturns.testOnly.services.monthly.MonthlySubmissionReportingPeriodSource
 import uk.gov.hmrc.disareturns.utils.{LooseZReferenceValidator, StrictZReferenceValidator, ZReferenceValidator}
 
 class ModuleSpec extends AnyWordSpec with Matchers {
@@ -39,7 +39,7 @@ class ModuleSpec extends AnyWordSpec with Matchers {
         .build()
 
       running(application) {
-        application.injector.instanceOf[ReportingPeriodSource] shouldBe a[TestOnlySubmissionReportingPeriodSource]
+        application.injector.instanceOf[MonthlyReportingPeriodSource] shouldBe a[MonthlySubmissionReportingPeriodSource]
       }
     }
 
@@ -52,7 +52,7 @@ class ModuleSpec extends AnyWordSpec with Matchers {
         .build()
 
       running(application) {
-        application.injector.instanceOf[ReportingPeriodSource] shouldBe a[SystemReportingPeriodSource]
+        application.injector.instanceOf[MonthlyReportingPeriodSource] shouldBe a[MonthlySystemReportingPeriodSource]
       }
     }
 

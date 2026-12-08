@@ -17,9 +17,15 @@
 package uk.gov.hmrc.disareturns.models.ppns
 
 import play.api.libs.json.{Json, OFormat}
+import uk.gov.hmrc.disareturns.models.ppns.NotificationType.NotificationType
 
-case class NotificationContext(clientId: String, boxId: Option[String], zReference: String)
+case class NotificationContext(
+  clientId:         String,
+  boxId:            Option[String],
+  zReference:       String,
+  notificationType: NotificationType = NotificationType.MonthlyReturn
+)
 
 object NotificationContext {
-  implicit val mongoFormat: OFormat[NotificationContext] = Json.format[NotificationContext]
+  implicit val mongoFormat: OFormat[NotificationContext] = Json.using[Json.WithDefaultValues].format[NotificationContext]
 }

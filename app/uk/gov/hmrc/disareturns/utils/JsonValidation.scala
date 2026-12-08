@@ -20,9 +20,9 @@ import com.fasterxml.jackson.databind.{DeserializationFeature, ObjectMapper}
 import play.api.Logging
 import play.api.libs.json._
 import play.api.libs.json.jackson.PlayJsonMapperModule
-import uk.gov.hmrc.disareturns.models.common.{ErrorResponse, MalformedJsonFailureErr, NinoOrAccountNumInvalidErr, NinoOrAccountNumMissingErr}
-import uk.gov.hmrc.disareturns.models.isaAccounts.IsaType
-import uk.gov.hmrc.disareturns.models.isaAccounts.IsaType.IsaType
+import uk.gov.hmrc.disareturns.models.common.{ErrorResponse, MalformedJsonFailureErr}
+import uk.gov.hmrc.disareturns.models.monthly.*
+import uk.gov.hmrc.disareturns.models.monthly.MonthlyReturnIsaType.MonthlyReturnIsaType
 
 import java.time.LocalDate
 import scala.math.BigDecimal.RoundingMode
@@ -98,20 +98,20 @@ object JsonValidation extends Logging {
     case _                              => JsError("error.expected.jsstring")
   }
 
-  val lifetimeIsaTypeReads: Reads[IsaType] = Reads[IsaType] {
-    case JsString(s) if s == IsaType.LIFETIME.toString =>
-      JsSuccess(IsaType.LIFETIME)
+  val lifetimeIsaTypeReads: Reads[MonthlyReturnIsaType] = Reads[MonthlyReturnIsaType] {
+    case JsString(s) if s == MonthlyReturnIsaType.LIFETIME.toString =>
+      JsSuccess(MonthlyReturnIsaType.LIFETIME)
     case JsString(_) =>
       JsError("error.expected.lifetime.isatype")
     case _ =>
       JsError("error.expected.lifetime.isatype")
   }
 
-  val standardIsaTypeReads: Reads[IsaType] = Reads {
+  val standardIsaTypeReads: Reads[MonthlyReturnIsaType] = Reads {
     case JsString(s) =>
-      Try(IsaType.withName(s)) match {
-        case Success(t) if t != IsaType.LIFETIME => JsSuccess(t)
-        case _                                   => JsError("error.expected.standard.isatype")
+      Try(MonthlyReturnIsaType.withName(s)) match {
+        case Success(t) if t != MonthlyReturnIsaType.LIFETIME => JsSuccess(t)
+        case _                                                => JsError("error.expected.standard.isatype")
       }
     case _ => JsError("error.expected.standard.isatype")
   }

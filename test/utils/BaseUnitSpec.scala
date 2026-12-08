@@ -33,9 +33,12 @@ import play.api.test.DefaultAwaitTimeout
 import uk.gov.hmrc.auth.core.AuthConnector
 import uk.gov.hmrc.disareturns.config.AppConfig
 import uk.gov.hmrc.disareturns.connectors.*
-import uk.gov.hmrc.disareturns.models.common.ReportingPeriod
-import uk.gov.hmrc.disareturns.repositories.{NotificationContextRepository, ReconciliationReportReadyRepository}
-import uk.gov.hmrc.disareturns.services.*
+import uk.gov.hmrc.disareturns.connectors.monthly.{MonthlyReconciliationReportConnector, MonthlyReturnSubmissionConnector}
+import uk.gov.hmrc.disareturns.models.monthly.MonthlyReportingPeriod
+import uk.gov.hmrc.disareturns.repositories.NotificationContextRepository
+import uk.gov.hmrc.disareturns.repositories.monthly.MonthlyReconciliationReportReadyRepository
+import uk.gov.hmrc.disareturns.services.{NotificationContextService, PpnsService}
+import uk.gov.hmrc.disareturns.services.monthly.*
 import uk.gov.hmrc.disareturns.utils.UuidGenerator
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.{HttpClientV2, RequestBuilder}
@@ -55,6 +58,7 @@ abstract class BaseUnitSpec
     with MockitoSugar
     with DefaultAwaitTimeout
     with GuiceOneAppPerSuite
+    with InjectorSupport
     with TestMocks
     with MockAuthConnector
     with utils.TestData {
@@ -71,8 +75,8 @@ abstract class BaseUnitSpec
     reset[AnyRef](
       mockAuthConnector,
       mockMonthlyReturnEligibilityService,
-      mockNPSService,
-      mockPPNSService,
+      mockReconciliationReportService,
+      mockPpnsService,
       mockSubmissionConnector,
       mockSubmissionService,
       mockUuidGenerator,
@@ -83,7 +87,7 @@ abstract class BaseUnitSpec
       mockAuditService
     )
     when(mockReportingPeriodSource.get(any())(any()))
-      .thenReturn(Future.successful(ReportingPeriod(validTaxYear, validMonth)))
+      .thenReturn(Future.successful(MonthlyReportingPeriod(validTaxYear, validMonth)))
     when(mockAuditService.auditApiDeclarationSubmitted(any(), any(), any(), any(), any())(any()))
       .thenReturn(Future.successful(()))
     when(mockAuditService.auditApiValidation(any(), any(), any(), any(), any())(any()))
@@ -91,26 +95,27 @@ abstract class BaseUnitSpec
   }
 
   //MOCKS
-  val mockHttpClient:                               HttpClientV2                             = mock[HttpClientV2]
-  val mockAppConfig:                                AppConfig                                = mock[AppConfig]
-  val mockRequestBuilder:                           RequestBuilder                           = mock[RequestBuilder]
-  val mockPPNSService:                              PPNSService                              = mock[PPNSService]
-  val mockPPNSConnector:                            PPNSConnector                            = mock[PPNSConnector]
-  val mockMonthlyReturnEligibilityService:          MonthlyReturnEligibilityService          = mock[MonthlyReturnEligibilityService]
-  val mockBaseConnector:                            BaseConnector                            = mock[BaseConnector]
-  val mockStreamingParserService:                   StreamingParserService                   = mock[StreamingParserService]
-  val mockReconciliationReportReadyCallbackService: ReconciliationReportReadyCallbackService = mock[ReconciliationReportReadyCallbackService]
-  val mockReconciliationReportReadyRepository:      ReconciliationReportReadyRepository      = mock[ReconciliationReportReadyRepository]
-  val mockNPSConnector:                             NPSConnector                             = mock[NPSConnector]
-  val mockNPSService:                               NPSService                               = mock[NPSService]
-  val mockSubmissionConnector:                      SubmissionConnector                      = mock[SubmissionConnector]
-  val mockSubmissionService:                        SubmissionService                        = mock[SubmissionService]
-  val mockUuidGenerator:                            UuidGenerator                            = mock[UuidGenerator]
-  val mockNotificationContextRepository:            NotificationContextRepository            = mock[NotificationContextRepository]
-  val mockNotificationContextService:               NotificationContextService               = mock[NotificationContextService]
-  val mockReportingStatusService:                   MonthlyReturnReportingStatusService      = mock[MonthlyReturnReportingStatusService]
-  val mockReportingPeriodSource:                    ReportingPeriodSource                    = mock[ReportingPeriodSource]
-  val mockAuditService:                             AuditService                             = mock[AuditService]
+  val mockHttpClient:                      HttpClientV2                        = mock[HttpClientV2]
+  val mockAppConfig:                       AppConfig                           = mock[AppConfig]
+  val mockRequestBuilder:                  RequestBuilder                      = mock[RequestBuilder]
+  val mockPpnsService:                     PpnsService                         = mock[PpnsService]
+  val mockPpnsConnector:                   PpnsConnector                       = mock[PpnsConnector]
+  val mockMonthlyReturnEligibilityService: MonthlyReturnEligibilityService     = mock[MonthlyReturnEligibilityService]
+  val mockBaseConnector:                   BaseConnector                       = mock[BaseConnector]
+  val mockStreamingParserService:          MonthlyReturnStreamingParserService = mock[MonthlyReturnStreamingParserService]
+  val mockReconciliationReportReadyCallbackService: MonthlyReconciliationReportReadyCallbackService =
+    mock[MonthlyReconciliationReportReadyCallbackService]
+  val mockReconciliationReportReadyRepository = mock[MonthlyReconciliationReportReadyRepository]
+  val mockReconciliationReportConnector       = mock[MonthlyReconciliationReportConnector]
+  val mockReconciliationReportService: MonthlyReconciliationReportService = mock[MonthlyReconciliationReportService]
+  val mockSubmissionConnector:         MonthlyReturnSubmissionConnector   = mock[MonthlyReturnSubmissionConnector]
+  val mockSubmissionService:           MonthlyReturnSubmissionService     = mock[MonthlyReturnSubmissionService]
+  val mockUuidGenerator:               UuidGenerator                      = mock[UuidGenerator]
+  val mockNotificationContextRepository = mock[NotificationContextRepository]
+  val mockNotificationContextService: NotificationContextService          = mock[NotificationContextService]
+  val mockReportingStatusService:     MonthlyReturnReportingStatusService = mock[MonthlyReturnReportingStatusService]
+  val mockReportingPeriodSource:      MonthlyReportingPeriodSource        = mock[MonthlyReportingPeriodSource]
+  val mockAuditService:               MonthlyReturnAuditService           = mock[MonthlyReturnAuditService]
 
   override def fakeApplication(): Application = GuiceApplicationBuilder()
     .configure(
@@ -121,16 +126,16 @@ abstract class BaseUnitSpec
     .overrides(
       bind[AuthConnector].toInstance(mockAuthConnector),
       bind[MonthlyReturnEligibilityService].toInstance(mockMonthlyReturnEligibilityService),
-      bind[PPNSService].toInstance(mockPPNSService),
-      bind[StreamingParserService].toInstance(mockStreamingParserService),
+      bind[PpnsService].toInstance(mockPpnsService),
+      bind[MonthlyReturnStreamingParserService].toInstance(mockStreamingParserService),
       bind[AppConfig].toInstance(mockAppConfig),
-      bind[ReconciliationReportReadyCallbackService].toInstance(mockReconciliationReportReadyCallbackService),
-      bind[ReconciliationReportReadyRepository].toInstance(mockReconciliationReportReadyRepository),
-      bind[NPSService].toInstance(mockNPSService),
-      bind[SubmissionService].toInstance(mockSubmissionService),
+      bind[MonthlyReconciliationReportReadyCallbackService].toInstance(mockReconciliationReportReadyCallbackService),
+      bind[MonthlyReconciliationReportReadyRepository].toInstance(mockReconciliationReportReadyRepository),
+      bind[MonthlyReconciliationReportService].toInstance(mockReconciliationReportService),
+      bind[MonthlyReturnSubmissionService].toInstance(mockSubmissionService),
       bind[NotificationContextService].toInstance(mockNotificationContextService),
-      bind[ReportingPeriodSource].toInstance(mockReportingPeriodSource),
-      bind[AuditService].toInstance(mockAuditService),
+      bind[MonthlyReportingPeriodSource].toInstance(mockReportingPeriodSource),
+      bind[MonthlyReturnAuditService].toInstance(mockAuditService),
       bind[Clock].toInstance(testReportingPeriodClock)
     )
     .build()

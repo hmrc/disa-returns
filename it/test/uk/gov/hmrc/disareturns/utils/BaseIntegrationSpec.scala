@@ -35,7 +35,7 @@ package uk.gov.hmrc.disareturns.utils
 import org.apache.pekko.stream.Materializer
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, EitherValues}
+import org.scalatest.{TestData as _, *}
 import org.scalatestplus.play.guice.GuiceOneServerPerSuite
 import play.api.Application
 import play.api.inject.guice.GuiceApplicationBuilder
@@ -44,14 +44,16 @@ import play.api.libs.ws.WSClient
 import play.api.test.DefaultAwaitTimeout
 import uk.gov.hmrc.disareturns.utils.WiremockHelper.{wiremockHost, wiremockPort}
 import uk.gov.hmrc.http.HeaderCarrier
+import _root_.utils.InjectorSupport
 
 import scala.concurrent.ExecutionContext
-import java.time.{Clock, Instant, ZoneOffset}
+import java.time.*
 
 trait BaseIntegrationSpec
     extends AnyWordSpec
     with Matchers
     with GuiceOneServerPerSuite
+    with InjectorSupport
     with BeforeAndAfterEach
     with BeforeAndAfterAll
     with EitherValues
@@ -78,8 +80,8 @@ trait BaseIntegrationSpec
       "microservice.services.auth.port"                    -> wiremockPort.toString,
       "microservice.services.internal-auth.host"           -> wiremockHost,
       "microservice.services.internal-auth.port"           -> wiremockPort.toString,
-      "microservice.services.nps.host"                     -> wiremockHost,
-      "microservice.services.nps.port"                     -> wiremockPort.toString,
+      "microservice.services.disa-reporting.host"          -> wiremockHost,
+      "microservice.services.disa-reporting.port"          -> wiremockPort.toString,
       "microservice.services.disa-returns-submission.host" -> wiremockHost,
       "microservice.services.disa-returns-submission.port" -> wiremockPort.toString,
       "microservice.services.disa-account.host"            -> wiremockHost,
@@ -109,8 +111,8 @@ trait BaseIntegrationSpec
     super.beforeEach()
   }
 
-  implicit val mat:              Materializer     = app.injector.instanceOf[Materializer]
-  implicit val ws:               WSClient         = app.injector.instanceOf[WSClient]
-  implicit val executionContext: ExecutionContext = app.injector.instanceOf[ExecutionContext]
+  implicit val mat:              Materializer     = inject[Materializer]
+  implicit val ws:               WSClient         = inject[WSClient]
+  implicit val executionContext: ExecutionContext = inject[ExecutionContext]
 
 }

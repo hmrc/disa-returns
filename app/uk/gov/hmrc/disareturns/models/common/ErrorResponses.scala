@@ -16,7 +16,8 @@
 
 package uk.gov.hmrc.disareturns.models.common
 
-import play.api.libs.json._
+import play.api.libs.json.*
+import uk.gov.hmrc.disareturns.models.monthly.*
 
 trait ErrorResponse {
   def code:    String
@@ -43,31 +44,6 @@ case class InternalServerErr(
   val code = "INTERNAL_SERVER_ERROR"
 }
 
-case object ReportNotFoundErr extends ErrorResponse {
-  val code    = "REPORT_NOT_FOUND"
-  val message = "Report not found"
-}
-
-case object ObligationClosed extends ErrorResponse {
-  val code    = "OBLIGATION_CLOSED"
-  val message = "Obligation closed"
-}
-
-case object ReportingWindowClosed extends ErrorResponse {
-  val code    = "REPORTING_WINDOW_CLOSED"
-  val message = "Reporting window has been closed"
-}
-
-case object NinoOrAccountNumMissingErr extends ErrorResponse {
-  val code    = "NINO_OR_ACC_NUM_MISSING"
-  val message = "All models sent must include an account number and nino in order to process correctly"
-}
-
-case object NinoOrAccountNumInvalidErr extends ErrorResponse {
-  val code    = "NINO_OR_ACC_NUM_INVALID"
-  val message = "All models sent must include a valid account number and nino in order to process correctly"
-}
-
 case class MalformedJsonFailureErr(override val message: String) extends ErrorResponse {
   val code = "MALFORMED_JSON"
 }
@@ -75,11 +51,6 @@ case class MalformedJsonFailureErr(override val message: String) extends ErrorRe
 case object InvalidZReference extends ErrorResponse {
   val code    = "INVALID_Z_REFERENCE"
   val message = "Z reference is not formatted correctly"
-}
-
-case object EmptyPayload extends ErrorResponse {
-  val code    = "EMPTY_PAYLOAD"
-  val message = "NDJSON payload is empty. Please ensure the request body contains a valid NDJSON payload before resubmitting."
 }
 
 case object InvalidLimitErr extends ErrorResponse {
@@ -90,21 +61,6 @@ case object InvalidLimitErr extends ErrorResponse {
 case object InvalidCursorErr extends ErrorResponse {
   val code    = "INVALID_CURSOR"
   val message = "Invalid cursor parameter provided"
-}
-
-case object DuplicateNilReturnField extends ErrorResponse {
-  val code    = "DUPLICATE_FIELD"
-  val message = "Duplicate Nil Return field provided"
-}
-
-case object MissingNilReturn extends ErrorResponse {
-  val code    = "MISSING_NIL_RETURN"
-  val message = "Nil return field is missing from the request body"
-}
-
-case object MonthlyReturnNotSubmitted extends ErrorResponse {
-  val code    = "MONTHLY_RETURN_NOT_SUBMITTED"
-  val message = "Cannot declare with nilReturn as false when no monthly return data has been submitted"
 }
 
 object ErrorResponse {
@@ -233,25 +189,4 @@ case class FieldValidationError(
 
 object FieldValidationError {
   implicit val format: OFormat[FieldValidationError] = Json.format[FieldValidationError]
-}
-
-case class SecondLevelValidationResponse(
-  code:    String = "VALIDATION_FAILURE",
-  message: String = "One or more models failed validation",
-  errors:  Seq[SecondLevelValidationError]
-) extends ErrorResponse
-
-object SecondLevelValidationResponse {
-  implicit val format: OFormat[SecondLevelValidationResponse] = Json.format[SecondLevelValidationResponse]
-}
-
-case class SecondLevelValidationError(
-  nino:          String,
-  accountNumber: String,
-  code:          String,
-  message:       String
-) extends ErrorResponse
-
-object SecondLevelValidationError {
-  implicit val format: OFormat[SecondLevelValidationError] = Json.format[SecondLevelValidationError]
 }
