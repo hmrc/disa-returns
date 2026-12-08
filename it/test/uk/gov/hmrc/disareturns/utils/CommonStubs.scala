@@ -23,6 +23,7 @@ import play.api.http.MimeTypes.JSON
 import play.api.http.Status
 import play.api.http.Status.OK
 import play.api.libs.json.Json
+import uk.gov.hmrc.auth.core.AffinityGroup
 import uk.gov.hmrc.disareturns.utils.Constants.*
 import uk.gov.hmrc.disareturns.models.monthly.MonthlyReportingNilReturn
 
@@ -60,27 +61,37 @@ trait CommonStubs { self: TestData =>
     )
   )
 
-  def stubAuth(zRef: String = validZReference): Unit = {
-    val validEnrolment = s"""{
-      "authorisedEnrolments": [{
-        "key": "$EnrolmentKey",
-        "identifiers": [{ "key": "$IdentifierKey", "value": "$zRef" }],
-        "state": "Activated"
-      }],
-      "optionalCredentials": { "providerId": "5053588723516092", "providerType": "GovernmentGateway" },
-      "credentialRole": "User",
-      "affinityGroup": "Organisation",
-      "agentInformation": {},
-      "groupIdentifier": "testGroupId"
-      }"""
-
-    stubFor {
-      post("/auth/authorise")
-        .withRequestBody(equalToJson(enrolmentVerificationAuthRequest))
-        .willReturn {
-          aResponse.withStatus(OK).withBody(validEnrolment)
-        }
+  def stubAuth(
+    zRef:                  String = validZReference,
+    affinityGroup:         AffinityGroup = AffinityGroup.Organisation,
+    enrolmentCheckEnabled: Boolean = true,
+    enrolmentKey:          Option[String] = Some(EnrolmentKey)
+  ): Unit = {
+    val enrolments = enrolmentKey.fold(Json.arr()) { key =>
+      Json.arr(
+        Json.obj(
+          "key" -> key,
+          "identifiers" -> (if (key == EnrolmentKey)
+                              Json.arr(Json.obj("key" -> IdentifierKey, "value" -> zRef))
+                            else Json.arr()),
+          "state" -> testActivatedEnrolmentStatus
+        )
+      )
     }
+    val identity = Json.obj(
+      "optionalCredentials"  -> Json.obj("providerId" -> testCredId, "providerType" -> testProviderType),
+      "credentialRole"       -> testCredentialRole,
+      "agentInformation"     -> Json.obj(),
+      "groupIdentifier"      -> testGroupId,
+      "authorisedEnrolments" -> enrolments,
+      "affinityGroup"        -> affinityGroup.toString
+    )
+
+    stubFor(
+      post("/auth/authorise")
+        .withRequestBody(equalToJson(if (enrolmentCheckEnabled) enrolmentVerificationAuthRequest else authenticatedAuthRequest))
+        .willReturn(aResponse.withStatus(OK).withBody(Json.stringify(identity)))
+    )
   }
 
   def stubAgentAuth(hasDelegatedEnrolment: Boolean, enrolmentCheckEnabled: Boolean = true, zRef: String = validZReference): Unit = {

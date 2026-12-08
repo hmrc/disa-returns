@@ -24,4 +24,10 @@ trait TestData {
     Gen.listOfN(4, Gen.numChar).map(digits => s"Z${digits.mkString}")
 
   val validZReference: String = zReferenceGen.sample.get
+
+  val testCredId:                   String = "5053588723516092"
+  val testGroupId:                  String = "testGroupId"
+  val testProviderType:             String = "GovernmentGateway"
+  val testCredentialRole:           String = "User"
+  val testActivatedEnrolmentStatus: String = "Activated"
 }
