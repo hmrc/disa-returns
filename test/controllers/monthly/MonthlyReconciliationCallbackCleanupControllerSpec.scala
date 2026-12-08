@@ -31,15 +31,15 @@ class MonthlyReconciliationCallbackCleanupControllerSpec extends BaseUnitSpec {
 
   "delete" should {
     "normalize and delete valid Z-references" in {
-      when(mockReconciliationReportReadyRepository.deleteByZReferences(eqTo(Seq("Z1234", "Z5678"))))
+      when(mockReconciliationReportReadyRepository.deleteByZReferences(eqTo(Seq("Z1234", "Z567890"))))
         .thenReturn(Future.successful(()))
 
-      val body: JsValue = Json.obj("zReferences" -> Json.arr("z1234", "Z5678"))
+      val body: JsValue = Json.obj("zReferences" -> Json.arr("z1234", "Z567890"))
       val request = FakeRequest(POST, "/test-only/monthly").withBody(body)
       val result  = controller.delete()(request)
 
       status(result) shouldBe NO_CONTENT
-      verify(mockReconciliationReportReadyRepository).deleteByZReferences(Seq("Z1234", "Z5678"))
+      verify(mockReconciliationReportReadyRepository).deleteByZReferences(Seq("Z1234", "Z567890"))
     }
 
     "reject invalid and null Z-references" in {

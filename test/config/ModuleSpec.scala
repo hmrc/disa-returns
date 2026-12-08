@@ -23,7 +23,7 @@ import play.api.test.Helpers.running
 import uk.gov.hmrc.disareturns.controllers.actionBuilders.{AuthAction, AuthenticatedAuthAction, EnrolmentVerificationAuthAction}
 import uk.gov.hmrc.disareturns.services.monthly.{MonthlyReportingPeriodSource, MonthlySystemReportingPeriodSource}
 import uk.gov.hmrc.disareturns.testOnly.services.monthly.MonthlySubmissionReportingPeriodSource
-import uk.gov.hmrc.disareturns.utils.{LooseZReferenceValidator, StrictZReferenceValidator, ZReferenceValidator}
+import uk.gov.hmrc.disareturns.utils.{RegexZReferenceValidator, ZReferenceValidator}
 
 class ModuleSpec extends AnyWordSpec with Matchers {
   private val cursorEncryptionKey = "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
@@ -84,7 +84,7 @@ class ModuleSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "bind strict Z-reference validation by default" in {
+    "bind the regex Z-reference validator" in {
       val application = new GuiceApplicationBuilder()
         .configure(
           "create-internal-auth-token-on-start" -> false,
@@ -93,21 +93,7 @@ class ModuleSpec extends AnyWordSpec with Matchers {
         .build()
 
       running(application) {
-        application.injector.instanceOf[ZReferenceValidator] shouldBe a[StrictZReferenceValidator]
-      }
-    }
-
-    "bind loose Z-reference validation when strict validation is disabled" in {
-      val application = new GuiceApplicationBuilder()
-        .configure(
-          "create-internal-auth-token-on-start"            -> false,
-          "features.strict-z-reference-validation-enabled" -> false,
-          "cursor.encryption.key"                          -> cursorEncryptionKey
-        )
-        .build()
-
-      running(application) {
-        application.injector.instanceOf[ZReferenceValidator] shouldBe a[LooseZReferenceValidator]
+        application.injector.instanceOf[ZReferenceValidator] shouldBe a[RegexZReferenceValidator]
       }
     }
   }
