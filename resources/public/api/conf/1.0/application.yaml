@@ -126,7 +126,9 @@ paths:
           style: simple
           explode: false
           schema:
-            pattern: ^[zZ]([0-9]{4}|[0-9]{6})$
+            minLength: 5
+            maxLength: 7
+            pattern: "^Z([0-9]{4}|[0-9]{6})$"
             type: string
             example: Z1234
         - $ref: '#/components/parameters/acceptHeader'
@@ -240,7 +242,9 @@ paths:
           style: simple
           explode: false
           schema:
-            pattern: ^[zZ]([0-9]{4}|[0-9]{6})$
+            minLength: 5
+            maxLength: 7
+            pattern: "^Z([0-9]{4}|[0-9]{6})$"
             type: string
             example: Z1234
         - $ref: '#/components/parameters/acceptHeader'
@@ -375,7 +379,9 @@ paths:
           style: simple
           explode: false
           schema:
-            pattern: ^[zZ]([0-9]{4}|[0-9]{6})$
+            minLength: 5
+            maxLength: 7
+            pattern: "^Z([0-9]{4}|[0-9]{6})$"
             type: string
             example: Z1234
         - name: cursor

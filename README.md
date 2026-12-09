@@ -38,10 +38,10 @@ curl http://localhost:1200/api/definition
 
 ### Performance tests
 
-Run with test-only routes, extended Z-references, and enrolment matching disabled:
+Run with test-only routes:
 
 ```bash
-sbt -Dplay.http.router=testOnlyDoNotUseInAppConf.Routes -Dapplication.router=testOnlyDoNotUseInAppConf.Routes -Dfeatures.enrolment-verification-enabled=false -Dfeatures.strict-z-reference-validation-enabled=false run
+sbt -Dapplication.router=testOnlyDoNotUseInAppConf.Routes run
 ```
 
 ### Enrolment verification
@@ -53,9 +53,8 @@ deployment configuration disables enrolment verification in External Test.
 
 ### Z-reference validation
 
-The `features.strict-z-reference-validation-enabled` flag controls the accepted Z-reference length. It defaults to
-`true`, which accepts `Z` followed by four or six digits. When disabled, loose validation accepts references containing
-between four and eight digits. Validation is case-insensitive and valid references are normalized to uppercase.
+A Z-reference is `Z` followed by exactly four or six digits. Validation is case-insensitive and valid references are
+normalised to uppercase.
 
 ### Monthly return error limit
 

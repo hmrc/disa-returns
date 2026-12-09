@@ -19,28 +19,27 @@ package uk.gov.hmrc.disareturns.testOnly.controllers.monthly
 import play.api.libs.json.JsValue
 import play.api.mvc.{Action, ControllerComponents}
 import uk.gov.hmrc.disareturns.repositories.monthly.MonthlyReconciliationReportReadyRepository
-import uk.gov.hmrc.disareturns.utils.ZReferenceValidator
+import uk.gov.hmrc.disareturns.utils.ValidationHelper
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
 import javax.inject.{Inject, Singleton}
-import java.util.Locale
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class MonthlyReconciliationCallbackCleanupController @Inject() (
   cc:                                  ControllerComponents,
   reconciliationReportReadyRepository: MonthlyReconciliationReportReadyRepository,
-  zReferenceValidator:                 ZReferenceValidator
+  validationHelper:                    ValidationHelper
 )(implicit ec:                         ExecutionContext)
     extends BackendController(cc) {
 
   def delete(): Action[JsValue] = Action.async(parse.json) { request =>
     (request.body \ "zReferences").validate[Seq[String]].asOpt match {
       case Some(zReferences) if zReferences.nonEmpty =>
-        val normalized = zReferences.filter(zReferenceValidator.isValid).map(_.toUpperCase(Locale.ROOT)).distinct
+        val normalised = zReferences.flatMap(validationHelper.validateZReference(_).toOption).distinct
 
-        if (normalized.size != zReferences.distinct.size) Future.successful(BadRequest)
-        else reconciliationReportReadyRepository.deleteByZReferences(normalized).map(_ => NoContent)
+        if (normalised.size != zReferences.distinct.size) Future.successful(BadRequest)
+        else reconciliationReportReadyRepository.deleteByZReferences(normalised).map(_ => NoContent)
       case _ => Future.successful(BadRequest)
     }
   }

@@ -24,7 +24,7 @@ import uk.gov.hmrc.disareturns.AppInitialiser
 import uk.gov.hmrc.disareturns.controllers.actionBuilders.{AuthAction, AuthenticatedAuthAction, EnrolmentVerificationAuthAction}
 import uk.gov.hmrc.disareturns.services.monthly.{MonthlyReportingPeriodSource, MonthlySystemReportingPeriodSource}
 import uk.gov.hmrc.disareturns.testOnly.services.monthly.MonthlySubmissionReportingPeriodSource
-import uk.gov.hmrc.disareturns.utils.{LooseZReferenceValidator, StrictZReferenceValidator, ZReferenceValidator}
+import uk.gov.hmrc.disareturns.utils.{RegexZReferenceValidator, ZReferenceValidator}
 import uk.gov.hmrc.http.client.HttpClientV2
 
 import javax.inject.{Provider, Singleton}
@@ -36,6 +36,7 @@ class Module extends AbstractModule {
   override def configure(): Unit = {
     bind(classOf[AppConfig]).asEagerSingleton()
     bind(classOf[AppInitialiser]).asEagerSingleton()
+    bind(classOf[ZReferenceValidator]).to(classOf[RegexZReferenceValidator])
   }
 
   @Provides
@@ -64,16 +65,6 @@ class Module extends AbstractModule {
   ): AuthAction =
     if (config.getBoolean("features.enrolment-verification-enabled")) enrolmentVerificationAuthAction
     else authenticatedAuthAction
-
-  @Provides
-  @Singleton
-  def provideZReferenceValidator(
-    config:          Config,
-    strictValidator: Provider[StrictZReferenceValidator],
-    looseValidator:  Provider[LooseZReferenceValidator]
-  ): ZReferenceValidator =
-    if (config.getBoolean("features.strict-z-reference-validation-enabled")) strictValidator.get()
-    else looseValidator.get()
 
   @Provides
   @Singleton

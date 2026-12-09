@@ -21,7 +21,6 @@ import cats.syntax.all.*
 import play.api.Logging
 import uk.gov.hmrc.disareturns.models.common.*
 
-import java.util.Locale
 import javax.inject.{Inject, Singleton}
 import scala.util.Try
 
@@ -29,8 +28,7 @@ import scala.util.Try
 class ValidationHelper @Inject() (zReferenceValidator: ZReferenceValidator) extends Logging {
 
   def validateZReference(zReference: String): Either[ErrorResponse, String] =
-    if (zReferenceValidator.isValid(zReference)) Right(zReference.toUpperCase(Locale.ROOT))
-    else Left(InvalidZReference)
+    Option(zReference).filter(ref => ref == ref.trim).flatMap(zReferenceValidator.normalise).toRight(InvalidZReference)
 
   def validatePaginationParams(
     zReference:   String,
