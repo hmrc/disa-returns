@@ -12,7 +12,7 @@ All notable changes to this API will be documented in this file. Learn about API
 
 - Applications that subscribed to this API in the External Test environment before this release do not have a notification box with an associated `boxId`, so cannot test notifications. To setup the notification box, unsubscribe from the API and then subscribe again.
 
-## 04/12/2026
+## 4 December 2026
 
 ### Updates
 
