@@ -2,7 +2,17 @@
 
 All notable changes to this API will be documented in this file. Learn about API features, fixes, deprecations and documentation changes.
 
-## <release date>
+## 16 December 2026
+
+### Updates
+
+- Added a notification URL field to the API definition.json for receiving push notifications through the Push-Pull Notifications Service. A notification box is now created when an application subscribes to this API.
+
+### What impact does this have?
+
+- Applications that subscribed to this API in the External Test environment before this release do not have a notification box with an associated `boxId`, so cannot test notifications. To setup the notification box, unsubscribe from the API and then subscribe again.
+
+## 4 December 2026
 
 ### Updates
 
